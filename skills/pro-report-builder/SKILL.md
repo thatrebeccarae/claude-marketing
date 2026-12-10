@@ -2,16 +2,16 @@
 name: pro-report-builder
 description: Create polished HTML technical reports and multi-page documents for consulting deliverables. Includes a customizable design system with dark cover page, warm cream content pages (8.5x11 portrait), professional typography, and a curated component library (KPI cards, data tables with severity coloring, callout boxes, recommendation cards, priority banners). Trigger on report, audit report, technical document, written report, assessment, or multi-page document. Outputs standalone HTML files exported to PDF via Chrome headless.
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: reporting
   domain: consulting-deliverables
-  updated: 2026-03-18
-  tested: 2026-03-18
+  updated: "2026-03-18"
+  tested: "2026-03-18"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Pro Report Builder

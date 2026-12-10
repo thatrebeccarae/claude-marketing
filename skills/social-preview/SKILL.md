@@ -2,16 +2,16 @@
 name: social-preview
 description: "Generate Open Graph social preview images (1280x640) for GitHub repositories. Creates branded OG images that display when repos are shared on Twitter, LinkedIn, and Slack. Supports custom templates, dark/light themes, and automated generation."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: devops
   domain: github
-  updated: 2026-03-19
-  tested: 2026-03-19
+  updated: "2026-03-19"
+  tested: "2026-03-19"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Social Preview

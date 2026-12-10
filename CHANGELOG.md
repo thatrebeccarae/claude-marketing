@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- **Claude Code plugin marketplace.** `.claude-plugin/marketplace.json` makes the repo installable with `/plugin marketplace add thatrebeccarae/claude-marketing`. One plugin per catalog category (`paid-media`, `seo-ai-search`, `content`, `growth-conversion`, `strategy-research`, `email-lifecycle`, `analytics`, `creative-design`, `reporting`, `legal-procurement`, `repo-tools`) plus `marketing-all`. The manifest is generated from `docs/catalog.json` by the new `scripts/build-marketplace.py`, and CI fails if it drifts.
+- **`docs/llms.txt`** — generated index of the site and every skill for AI crawlers and answer engines.
+
+- **`vendor-contract-review` skill (v1.0.0)** — the catalog's first legal and procurement skill. Reviews, redlines, and drafts the agreements marketing teams sign with software and service providers: MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator agreements, and media insertion orders. Works from the customer's side, against a company `vendor-playbook.md` when one exists and in a labeled provisional mode when it does not. SKILL.md covers intake, a six-step review workflow, a Red/Yellow/Green/Missing risk scheme, a fixed output format, a drafting mode, fourteen marketing-specific traps (pricing metric drift, auto-upgrade tiers, AI training on customer data, consent record portability, agency-owned ad accounts, undisclosed media rebates), and twelve hard rules including a mandatory not-legal-advice notice, counsel escalation triggers, and a confirmation gate before anything is sent to a vendor. REFERENCE.md holds the clause playbook (typical vendor paper, why it matters, ask, fallback) across commercial, data and privacy, service levels, risk allocation, exit, agency, creator, and insertion-order terms, plus a playbook template, a key-terms abstract template, SLA downtime math, drafting outlines for an SLA schedule and order form special terms, and a 15-point DPA checklist. EXAMPLES.md has five worked examples. Tested end to end with Claude Code against a synthetic vendor agreement.
+- **New catalog category: Legal & Procurement** (`category: legal`) in `scripts/collect-metadata.py`, the README skill tables, and the site.
+
+### Changed
+
+- **SKILL.md frontmatter now follows the Agent Skills specification.** `origin`, `author`, and `author_url` moved from top-level keys to `metadata` in all skills, and `updated`/`tested` dates are quoted strings. Top-level keys are now only `name`, `description`, `license`, and `metadata`. CI enforces the allowed key list and the 1,024-character description limit. `docs/catalog.json` and the tool exports are unchanged by the move.
+- **README Quick Start leads with plugin install**, then `npx skills add` for other agents, then manual clone-and-copy.
+- **`docs/sitemap.xml` is generated** by `scripts/generate-skill-pages.py` from the catalog, with per-skill `lastmod` dates. `quickstart.html` is now included.
+
+### Fixed
+
+- **Live skill pages shipped an empty GA4 ID.** The deploy workflow never passed `GA4_ID` to the page generator, so every deployed skill page loaded `gtag` with no ID. The workflow now reads it from the `GA4_ID` repository variable.
+- **README pointed at a setup script that does not exist** (`scripts/setup.py`). The Setup Wizard table and troubleshooting step now name the real pack wizards in `skill-packs/scripts/`.
+- **README listed A/B Testing Framework under Growth & Conversion** while the catalog and site list it under Analytics. README now matches.
+- **Invalid `sameAs` URL** in the landing page structured data replaced.
+- **Claude Code documentation links** updated to the current docs domain.
+
 ### Removed
 
 - **`workflows/ga4-gtm-pipeline/GETTING_STARTED.md`** — the n8n build walkthrough now lives on page 6 ("Deploying Workflows (n8n)") of the Claude Marketing — The Complete Guide. The Notion page goes deeper than the repo file did — adds hosting-option trade-offs (n8n Cloud vs self-hosted vs hosted-with-storage), a who-does-what split between engineering and marketing, day-to-day use guidance, and operational notes on sGTM, Consent Mode v2, and the AEO scaffold.

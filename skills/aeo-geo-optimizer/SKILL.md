@@ -2,16 +2,16 @@
 name: aeo-geo-optimizer
 description: Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) specialist. Optimize content and websites to appear in AI-generated answers from ChatGPT, Perplexity, Claude, Google AI Overviews, and other LLM-powered search experiences. Use when the user asks about AI search optimization, AEO, GEO, AI Overviews, appearing in AI answers, LLM citations, or optimizing for generative search.
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: seo
   domain: ai-search-optimization
-  updated: 2026-03-18
-  tested: 2026-03-18
+  updated: "2026-03-18"
+  tested: "2026-03-18"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # AEO/GEO Optimizer

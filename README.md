@@ -5,12 +5,12 @@
 <br>
 <br>
 
-**claude-marketing contains 56 open-source Claude Code skills, specialized agents, and autonomous workflows for marketing teams.** Paid media, e-commerce, content, strategy, creative, reporting, and development — specialist depth without specialist headcount.
+**claude-marketing contains 57 open-source Claude Code skills, specialized agents, and autonomous workflows for marketing teams.** Paid media, e-commerce, content, strategy, creative, reporting, and development — specialist depth without specialist headcount.
 
 <br>
 <br>
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-Tools-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://docs.anthropic.com/en/docs/claude-code)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-Tools-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://code.claude.com/docs/en/overview)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Rebecca%20Rae%20Barton-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/rebeccaraebarton)
 [![X](https://img.shields.io/badge/X-@rebeccarae-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/rebeccarae)
 [![Substack](https://img.shields.io/badge/Substack-claude--marketing-FF6719?style=for-the-badge&logo=substack&logoColor=white)](https://dgtldept.substack.com/welcome)
@@ -39,7 +39,7 @@ git clone https://github.com/thatrebeccarae/claude-marketing.git
 
 ---
 
-56 open-source skills that give [Claude Code](https://docs.anthropic.com/en/docs/claude-code) real marketing expertise — diagnostic frameworks, industry benchmarks, audit checklists, and platform-specific reference data across paid media, SEO, e-commerce, content, CRO, analytics, and strategy. Also works with Cursor, Aider, Windsurf, GitHub Copilot, and Gemini CLI.
+57 open-source skills that give [Claude Code](https://code.claude.com/docs/en/overview) real marketing expertise — diagnostic frameworks, industry benchmarks, audit checklists, and platform-specific reference data across paid media, SEO, e-commerce, content, CRO, analytics, and strategy. Also works with Cursor, Aider, Windsurf, GitHub Copilot, and Gemini CLI.
 
 Each skill ships three layers: **SKILL.md** (frameworks and decision trees), **REFERENCE.md** (benchmarks, API schemas, rate limits), and **EXAMPLES.md** (worked prompts with expected output). Not prompt templates — implementation-grade tools tested in real engagements.
 
@@ -55,14 +55,31 @@ For installing and using them properly, the [**Claude Marketing — The Complete
 
 ## Quick Start
 
+**Claude Code plugin (recommended).** Add the marketplace once, then install a category or everything:
+
+```
+/plugin marketplace add thatrebeccarae/claude-marketing
+/plugin install paid-media@claude-marketing
+/plugin install marketing-all@claude-marketing
+```
+
+Plugins: `marketing-all`, `paid-media`, `seo-ai-search`, `content`, `growth-conversion`, `strategy-research`, `email-lifecycle`, `analytics`, `creative-design`, `reporting`, `legal-procurement`, `repo-tools`.
+
+**Other agents** (Cursor, Codex, Gemini CLI, Copilot and others that read `SKILL.md`):
+
 ```bash
-# Clone the repo
+npx skills add thatrebeccarae/claude-marketing
+```
+
+**Manual.** Clone and copy what you need:
+
+```bash
 git clone https://github.com/thatrebeccarae/claude-marketing.git
 
 # Copy any skill
 cp -r claude-marketing/skills/google-ads ~/.claude/skills/
 
-# Or install a full pack
+# Or run a pack's setup wizard (installs dependencies, collects API keys)
 python claude-marketing/skill-packs/scripts/setup-paid-media.py
 
 # Then ask Claude Code anything
@@ -77,7 +94,7 @@ Each skill works independently — install only what you need.
 
 | Category | What It Is | Count |
 |----------|-----------|-------|
-| **[Skills](skills/)** | Claude Code skills — install individually or as packs | 56 skills |
+| **[Skills](skills/)** | Claude Code skills — install individually or as packs | 57 skills |
 | **[Skill Packs](skill-packs/)** | Grouped collections with setup guides and install wizards | 6 packs |
 | **[Examples](examples/)** | Cross-skill workflow walkthroughs showing how skills compose | 3 workflows |
 | **[Agents](agents/)** | Standalone agents — portable analysis logic, usable with or without n8n | 3 agents |
@@ -85,7 +102,7 @@ Each skill works independently — install only what you need.
 
 ## Skills
 
-All 56 skills live in [`skills/`](skills/) — install individually or use a [skill pack](skill-packs/) to set up a related group. The interactive demo site has search, skill details, and install instructions for each.
+All 57 skills live in [`skills/`](skills/) — install individually or use a [skill pack](skill-packs/) to set up a related group. The interactive demo site has search, skill details, and install instructions for each.
 
 > **All skills tested March 2026 with Claude Code v2.1.** Each skill's SKILL.md includes a `tested` date and `tested_with` version in its frontmatter metadata.
 
@@ -137,7 +154,6 @@ All 56 skills live in [`skills/`](skills/) — install individually or use a [sk
 |-------|-------------------|
 | **[CRO Auditor](skills/cro-auditor/)** | Conversion rate optimization — LIFT model heuristic evaluation, ICE/PIE prioritization, A/B test hypothesis generation |
 | **[Landing Page Optimizer](skills/landing-page-optimizer/)** | Page audit and optimization — above-the-fold, value props, CTAs, social proof, forms, mobile |
-| **[A/B Testing Framework](skills/ab-testing-framework/)** | Experiment design, sample size calculation, statistical significance, Bayesian vs frequentist analysis |
 | **[Retention & Churn Prevention](skills/retention-churn-prevention/)** | Churn analysis, customer health scoring, cohort analysis, win-back campaigns, CLV calculation |
 
 ### Strategy & Research
@@ -169,6 +185,7 @@ All 56 skills live in [`skills/`](skills/) — install individually or use a [sk
 | **[Google Tag Manager](skills/google-tag-manager/)** | Container audits, consent mode v2, server-side tagging, debugging, tag architecture |
 | **[Looker Studio](skills/looker-studio/)** | Cross-platform dashboards via Google Sheets pipeline, DTC dashboard templates, calculated field library |
 | **[Shopify](skills/shopify/)** | 12-step store audit, conversion funnel analysis, site speed diagnostics, marketing stack integration |
+| **[A/B Testing Framework](skills/ab-testing-framework/)** | Experiment design, sample size calculation, statistical significance, Bayesian vs frequentist analysis |
 | **[UTM & Attribution Strategy](skills/utm-attribution-strategy/)** | UTM taxonomy design, attribution model selection, cross-channel measurement, GA4 attribution configuration |
 
 ### Creative & Design
@@ -187,6 +204,12 @@ All 56 skills live in [`skills/`](skills/) — install individually or use a [sk
 | **[Pro Report Builder](skills/pro-report-builder/)** | HTML consulting reports — dark cover, warm cream pages, KPI cards, data tables, recommendation cards, PDF export |
 | **[HTML Report Builder](skills/html-report-builder/)** | Multi-page HTML reports for consulting deliverables — KPI cards, data tables, callout boxes, recommendation cards |
 | **[Data Viz Deck](skills/data-viz-deck/)** | PPTX decks, interactive HTML dashboards, and chart generation from audit data |
+
+### Legal & Procurement
+
+| Skill | What Claude Can Do |
+|-------|-------------------|
+| **[Vendor Contract Review](skills/vendor-contract-review/)** | Review, redline, and draft martech and agency agreements from the buyer's side — MSAs, order forms, SLAs, DPAs, SOWs. Risk-rated findings, paste-ready redlines with fallbacks, renewal deadline math, and a key-terms abstract. Not legal advice. |
 
 ### DevOps
 
@@ -383,6 +406,13 @@ Skills are most powerful when chained together — each skill's output becomes c
 "Design a landing page for our analytics product — editorial aesthetic, not typical SaaS"
 ```
 
+### Legal & Procurement
+```
+"Review this ESP renewal order form and tell me what to push back on before I sign"
+"Is this SLA any good? SMS does $140K a month for us"
+"Draft order form special terms: no AI training on our data, 5% renewal cap, 60-day data retrieval"
+```
+
 ### Developer Tools
 ```
 "Audit this repo's README and score it"
@@ -398,7 +428,8 @@ Skills are most powerful when chained together — each skill's output becomes c
 
 | Flag | What It Does |
 |------|-------------|
-| `python scripts/setup.py` | Full interactive setup |
+| `python skill-packs/scripts/setup-dtc.py` | Interactive setup for the DTC pack |
+| `python skill-packs/scripts/setup-paid-media.py` | Interactive setup for the Paid Media pack |
 | `--skip-install` | Skip dependency installation |
 | `--skills klaviyo,shopify` | Install specific skills only |
 | `--non-interactive` | Use environment variables, skip prompts |
@@ -500,7 +531,7 @@ For vulnerability reporting and full security design details, see [SECURITY.md](
 1. Confirm your `.env` file is in the project root (not inside a skill folder)
 2. Klaviyo keys must start with `pk_` — if yours doesn't, you may have copied a public key
 3. Google service account JSON path must be absolute, not relative
-4. Run `python scripts/setup.py` to re-validate all keys
+4. Re-run the pack wizard (`python skill-packs/scripts/setup-dtc.py` or `setup-paid-media.py`) to re-validate keys
 
 </details>
 

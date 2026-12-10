@@ -1,0 +1,107 @@
+# claude-marketing
+
+> 57 open-source (MIT) Claude Code skills, 3 agents, and an n8n GA4-to-GTM pipeline for marketing teams. Each skill is a folder (SKILL.md, REFERENCE.md, EXAMPLES.md) in the Agent Skills format, covering paid media, SEO and AI search, email and lifecycle, analytics, CRO, content, strategy, reporting, vendor contracts, and repo tooling.
+
+Install in Claude Code: `/plugin marketplace add thatrebeccarae/claude-marketing`, then `/plugin install marketing-all@claude-marketing`. Manual install: clone the repo and copy `skills/<skill>` into `~/.claude/skills/`.
+
+## Docs
+
+- [Quickstart](https://thatrebeccarae.github.io/claude-marketing/quickstart.html): install steps, tool compatibility, troubleshooting
+- [Skill catalog](https://thatrebeccarae.github.io/claude-marketing/skills.html): every skill by category
+- [catalog.json](https://thatrebeccarae.github.io/claude-marketing/catalog.json): machine-readable metadata for every skill
+- [README](https://github.com/thatrebeccarae/claude-marketing#readme): overview, skill packs, agents, workflows
+
+## Paid Media
+
+- [account-structure-review](https://thatrebeccarae.github.io/claude-marketing/skill/account-structure-review.html): Google and Meta paid media account structure evaluation.
+- [competitor-ads-analyst](https://thatrebeccarae.github.io/claude-marketing/skill/competitor-ads-analyst.html): Extract and analyze competitor advertising from public ad libraries (Facebook Ad Library, Google Ads Transparency Center, TikTok, LinkedIn).
+- [cross-platform-audit](https://thatrebeccarae.github.io/claude-marketing/skill/cross-platform-audit.html): Unified multi-platform paid media audit with parallel execution.
+- [facebook-ads](https://thatrebeccarae.github.io/claude-marketing/skill/facebook-ads.html): Meta Ads (Facebook & Instagram) platform expertise.
+- [google-ads](https://thatrebeccarae.github.io/claude-marketing/skill/google-ads.html): Google Ads platform expertise.
+- [linkedin-ads](https://thatrebeccarae.github.io/claude-marketing/skill/linkedin-ads.html): LinkedIn Ads platform expertise.
+- [microsoft-ads](https://thatrebeccarae.github.io/claude-marketing/skill/microsoft-ads.html): Microsoft Advertising (Bing Ads) platform expertise.
+- [tiktok-ads](https://thatrebeccarae.github.io/claude-marketing/skill/tiktok-ads.html): TikTok Ads platform expertise.
+- [wasted-spend-finder](https://thatrebeccarae.github.io/claude-marketing/skill/wasted-spend-finder.html): Systematic analysis of Google Ads and Meta advertising spend to identify wasted budget.
+
+## SEO & AI Search
+
+- [aeo-geo-optimizer](https://thatrebeccarae.github.io/claude-marketing/skill/aeo-geo-optimizer.html): Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) specialist.
+- [llms-txt](https://thatrebeccarae.github.io/claude-marketing/skill/llms-txt.html): Generate and maintain llms.txt files for AI discoverability.
+- [programmatic-seo](https://thatrebeccarae.github.io/claude-marketing/skill/programmatic-seo.html): Template-based page generation at scale for SEO.
+- [schema-markup-generator](https://thatrebeccarae.github.io/claude-marketing/skill/schema-markup-generator.html): Generate structured data markup (JSON-LD) for rich results, AI search visibility, and enhanced SERP features.
+- [seo-content-writer](https://thatrebeccarae.github.io/claude-marketing/skill/seo-content-writer.html): SEO-optimized content creation with brand voice analysis and platform-specific frameworks.
+- [technical-seo-audit](https://thatrebeccarae.github.io/claude-marketing/skill/technical-seo-audit.html): Deep technical SEO auditing covering crawlability, indexation, Core Web Vitals, site architecture, canonicalization, structured data validation, and performance optimization.
+
+## Content
+
+- [content-creator](https://thatrebeccarae.github.io/claude-marketing/skill/content-creator.html): Comprehensive content marketing toolkit with brand voice analysis, SEO optimization scripts, content frameworks, social media strategy, and content calendar planning.
+- [content-pipeline](https://thatrebeccarae.github.io/claude-marketing/skill/content-pipeline.html): End-to-end content creation workflow that orchestrates research, editorial review, and social distribution agents in sequence.
+- [content-workflow](https://thatrebeccarae.github.io/claude-marketing/skill/content-workflow.html): End-to-end content creation pipeline from research through editorial review to social distribution.
+- [copywriting-frameworks](https://thatrebeccarae.github.io/claude-marketing/skill/copywriting-frameworks.html): Framework-driven copywriting for ads, landing pages, emails, sales pages, and CTAs.
+- [email-composer](https://thatrebeccarae.github.io/claude-marketing/skill/email-composer.html): Draft professional emails for business and marketing contexts — outreach, client communication, proposals, follow-ups, and internal updates.
+- [social-media-strategy](https://thatrebeccarae.github.io/claude-marketing/skill/social-media-strategy.html): Platform-specific organic social media strategy, content calendars, engagement tactics, community building, and performance measurement.
+
+## Growth & Conversion
+
+- [cro-auditor](https://thatrebeccarae.github.io/claude-marketing/skill/cro-auditor.html): Conversion Rate Optimization auditing for landing pages, signup flows, checkout funnels, forms, and CTAs.
+- [landing-page-optimizer](https://thatrebeccarae.github.io/claude-marketing/skill/landing-page-optimizer.html): Landing page audit and optimization for conversion.
+- [retention-churn-prevention](https://thatrebeccarae.github.io/claude-marketing/skill/retention-churn-prevention.html): Customer retention analysis, churn prediction, cohort analysis, win-back campaigns, and loyalty program design.
+
+## Strategy & Research
+
+- [brand-dna](https://thatrebeccarae.github.io/claude-marketing/skill/brand-dna.html): Extract brand identity from a website URL — voice, colors, typography, imagery, values, and target audience — into a structured brand-profile.json.
+- [brand-voice-guidelines](https://thatrebeccarae.github.io/claude-marketing/skill/brand-voice-guidelines.html): Develop brand voice, tone matrices, messaging frameworks, and brand book documentation.
+- [cold-email-outreach](https://thatrebeccarae.github.io/claude-marketing/skill/cold-email-outreach.html): Cold email and outreach sequence design with personalization, deliverability optimization, follow-up cadence, and compliance (CAN-SPAM/GDPR).
+- [customer-journey-mapping](https://thatrebeccarae.github.io/claude-marketing/skill/customer-journey-mapping.html): Map customer journeys from awareness to advocacy.
+- [icp-research](https://thatrebeccarae.github.io/claude-marketing/skill/icp-research.html): Build detailed ideal customer profiles with pain points, objections, buying triggers, and messaging angles.
+- [market-research](https://thatrebeccarae.github.io/claude-marketing/skill/market-research.html): Generate comprehensive market research reports (50+ pages) in the style of top consulting firms (McKinsey, BCG, Gartner).
+- [pricing-strategy](https://thatrebeccarae.github.io/claude-marketing/skill/pricing-strategy.html): Pricing model design, competitive positioning, value metric selection, price testing, and pricing page optimization.
+- [research-digest](https://thatrebeccarae.github.io/claude-marketing/skill/research-digest.html): Generate structured research briefs from RSS feeds and web sources on any topic.
+
+## Email & Lifecycle
+
+- [braze](https://thatrebeccarae.github.io/claude-marketing/skill/braze.html): Braze customer engagement platform expertise.
+- [klaviyo-analyst](https://thatrebeccarae.github.io/claude-marketing/skill/klaviyo-analyst.html): Klaviyo marketing operations and analyst expertise.
+- [klaviyo-developer](https://thatrebeccarae.github.io/claude-marketing/skill/klaviyo-developer.html): Klaviyo API and developer integration expertise.
+
+## Analytics
+
+- [ab-testing-framework](https://thatrebeccarae.github.io/claude-marketing/skill/ab-testing-framework.html): A/B and multivariate testing methodology.
+- [google-analytics](https://thatrebeccarae.github.io/claude-marketing/skill/google-analytics.html): Analyze Google Analytics data, review website performance metrics, identify traffic patterns, and suggest data-driven improvements.
+- [google-tag-manager](https://thatrebeccarae.github.io/claude-marketing/skill/google-tag-manager.html): Google Tag Manager expertise.
+- [looker-studio](https://thatrebeccarae.github.io/claude-marketing/skill/looker-studio.html): Looker Studio (formerly Google Data Studio) expertise.
+- [shopify](https://thatrebeccarae.github.io/claude-marketing/skill/shopify.html): Shopify e-commerce platform marketing expertise.
+- [utm-attribution-strategy](https://thatrebeccarae.github.io/claude-marketing/skill/utm-attribution-strategy.html): UTM parameter strategy, campaign tracking, and marketing attribution modeling.
+
+## Creative & Design
+
+- [frontend-design](https://thatrebeccarae.github.io/claude-marketing/skill/frontend-design.html): Create distinctive, production-grade frontend interfaces with high design quality.
+- [remotion-video](https://thatrebeccarae.github.io/claude-marketing/skill/remotion-video.html): Remotion video production best practices — spring animations, interpolation patterns, SVG draw-on effects, scene transitions, chart animations, audio integration, and rendering.
+- [tech-diagram](https://thatrebeccarae.github.io/claude-marketing/skill/tech-diagram.html): Generate technical architecture diagrams, pipeline flows, layer/stack diagrams, and system illustrations as standalone HTML files.
+
+## Reporting & Deliverables
+
+- [data-viz-deck](https://thatrebeccarae.github.io/claude-marketing/skill/data-viz-deck.html): Transform audit data, performance reports, and structured analyses into polished visual deliverables.
+- [html-report-builder](https://thatrebeccarae.github.io/claude-marketing/skill/html-report-builder.html): Create polished HTML technical reports and multi-page documents for consulting deliverables.
+- [pro-deck-builder](https://thatrebeccarae.github.io/claude-marketing/skill/pro-deck-builder.html): Create polished HTML slide decks and PDF-ready documents for consulting deliverables.
+- [pro-report-builder](https://thatrebeccarae.github.io/claude-marketing/skill/pro-report-builder.html): Create polished HTML technical reports and multi-page documents for consulting deliverables.
+
+## Legal & Procurement
+
+- [vendor-contract-review](https://thatrebeccarae.github.io/claude-marketing/skill/vendor-contract-review.html): Review, redline, and draft marketing vendor agreements from the customer's side — MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator agreements, and media insertion orders for martech platforms (ESP/SMS, CDP, analytics, ad tech) and marketing service providers.
+
+## DevOps
+
+- [dep-audit](https://thatrebeccarae.github.io/claude-marketing/skill/dep-audit.html): Cross-repository dependency audit.
+- [github-readme](https://thatrebeccarae.github.io/claude-marketing/skill/github-readme.html): Generate, audit, or update GitHub READMEs with project-type-aware structure, voice calibration, and SEO/AEO discoverability guidance.
+- [release-notes](https://thatrebeccarae.github.io/claude-marketing/skill/release-notes.html): Generate changelog entries and GitHub releases from git history.
+- [repo-health](https://thatrebeccarae.github.io/claude-marketing/skill/repo-health.html): One-command GitHub repository health audit.
+- [repo-scaffold](https://thatrebeccarae.github.io/claude-marketing/skill/repo-scaffold.html): Initialize GitHub repositories with standard files and configuration.
+- [safe-push](https://thatrebeccarae.github.io/claude-marketing/skill/safe-push.html): Pre-push hygiene check for GitHub repositories.
+- [social-preview](https://thatrebeccarae.github.io/claude-marketing/skill/social-preview.html): Generate Open Graph social preview images (1280x640) for GitHub repositories.
+- [sync-repos](https://thatrebeccarae.github.io/claude-marketing/skill/sync-repos.html): Manage public/private repository pairs.
+
+## Optional
+
+- [Changelog](https://github.com/thatrebeccarae/claude-marketing/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/thatrebeccarae/claude-marketing/blob/main/CONTRIBUTING.md)

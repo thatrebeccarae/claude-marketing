@@ -2,16 +2,16 @@
 name: safe-push
 description: "Pre-push hygiene check for GitHub repositories. Scans for PII, secrets, and sensitive data before pushing. Audits commit messages, enforces repo-specific blocklists, and rate-limits pushes to avoid GitHub abuse detection. Use before any git push, especially to public repos."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.2.0
   category: devops
   domain: git
-  updated: 2026-05-08
-  tested: 2026-05-08
+  updated: "2026-05-08"
+  tested: "2026-05-08"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Safe Push

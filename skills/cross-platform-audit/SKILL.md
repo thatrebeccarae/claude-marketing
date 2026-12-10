@@ -2,16 +2,16 @@
 name: cross-platform-audit
 description: "Unified multi-platform paid media audit with parallel execution. Spawns scored audits for Google Ads, Meta Ads, and Microsoft Ads simultaneously, merges results into a budget-weighted aggregate health score (A-F), adds cross-platform analysis (budget allocation, tracking consistency, creative alignment, attribution overlap), and produces a prioritized action plan. Optionally generates a client-ready deck via pro-deck-builder. Use when the user asks for a full paid media audit, cross-platform review, or multi-channel ad assessment."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: paid-media
   domain: cross-platform
-  updated: 2026-03-16
-  tested: 2026-03-17
+  updated: "2026-03-16"
+  tested: "2026-03-17"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Cross-Platform Audit — Unified Paid Media Assessment

@@ -2,16 +2,16 @@
 name: looker-studio
 description: Looker Studio (formerly Google Data Studio) expertise. Build dashboards, design data visualizations, connect data sources, and create marketing reports. Use when the user asks about Looker Studio, Data Studio, marketing dashboards, data visualization, report building, or connecting analytics data sources.
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: analytics
   domain: looker-studio
-  updated: 2026-02-23
-  tested: 2026-03-17
+  updated: "2026-02-23"
+  tested: "2026-03-17"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Looker Studio (Google Data Studio)

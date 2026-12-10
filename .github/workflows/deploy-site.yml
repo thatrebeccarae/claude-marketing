@@ -8,6 +8,7 @@ on:
       - 'docs/**'
       - 'scripts/collect-metadata.py'
       - 'scripts/generate-skill-pages.py'
+      - '.github/workflows/deploy-site.yml'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +40,9 @@ jobs:
       - name: Generate catalog.json
         run: python3 scripts/collect-metadata.py
 
-      - name: Generate skill detail pages
+      - name: Generate skill detail pages, sitemap, and llms.txt
+        env:
+          GA4_ID: ${{ vars.GA4_ID }}
         run: python3 scripts/generate-skill-pages.py
 
       - name: Install Pagefind

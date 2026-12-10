@@ -62,6 +62,22 @@ jobs:
                   if line and not line.startswith("#") and ":" not in line and not line.startswith("-"):
                       errors.append(f"{path}: line {i} in frontmatter is not valid YAML: {line}")
 
+          # Top-level keys must come from the Agent Skills specification
+          allowed = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+          for path in skill_files:
+              with open(path) as f:
+                  content = f.read()
+              match = re.match(r"^---\n(.*?\n)---", content, re.DOTALL)
+              if not match:
+                  continue
+              for line in match.group(1).splitlines():
+                  key_match = re.match(r"^([A-Za-z_-]+):", line)
+                  if key_match and key_match.group(1) not in allowed:
+                      errors.append(f"{path}: top-level key `{key_match.group(1)}` is not in the Agent Skills spec; move it under metadata")
+              desc = re.search(r"^description:\s*(.*)$", match.group(1), re.MULTILINE)
+              if desc and len(desc.group(1).strip().strip('"')) > 1024:
+                  errors.append(f"{path}: description exceeds 1024 characters")
+
           # Validate tested fields exist in metadata
           for path in skill_files:
               with open(path) as f:
@@ -297,4 +313,9 @@ jobs:
       - name: Drift detection — build-skill-packs.py --check
         run: |
           python3 scripts/build-skill-packs.py --check
+
+      - name: Drift detection — plugin marketplace manifest
+        run: |
+          python3 scripts/collect-metadata.py
+          python3 scripts/build-marketplace.py --check
 

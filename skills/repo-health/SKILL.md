@@ -2,16 +2,16 @@
 name: repo-health
 description: "One-command GitHub repository health audit. Checks for missing standard files, GitHub configuration, branch protection, documentation quality, and code hygiene. Produces a scored health report with prioritized fix recommendations."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: devops
   domain: github
-  updated: 2026-03-19
-  tested: 2026-03-19
+  updated: "2026-03-19"
+  tested: "2026-03-19"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Repo Health

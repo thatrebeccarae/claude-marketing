@@ -39,15 +39,28 @@ Every skill needs at minimum:
 name: your-skill-name
 description: "One-line description of what the skill does"
 license: MIT
-origin: custom
-author: Your Name
-author_url: https://github.com/your-username
 metadata:
   version: 1.0.0
-  category: paid-media | dtc | content | strategy | creative | reporting | dev-tools
+  category: paid-media | seo | content | growth | strategy | email-lifecycle | analytics | creative | reporting | legal | devops
   domain: the-platform-or-focus-area
-  updated: YYYY-MM-DD
+  updated: "YYYY-MM-DD"
+  tested: "YYYY-MM-DD"
+  tested_with: "Claude Code vX.Y"
+  origin: custom
+  author: Your Name
+  author_url: https://github.com/your-username
 ---
+```
+
+Top-level keys are limited to the [Agent Skills specification](https://agentskills.io/specification): `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`. Everything else goes under `metadata` as a quoted string. CI rejects other top-level keys, because some Claude surfaces refuse to load a skill that has them.
+
+After adding or removing a skill, regenerate the derived files:
+
+```bash
+python3 scripts/collect-metadata.py
+python3 scripts/generate-skill-pages.py
+python3 scripts/build-marketplace.py
+bash scripts/convert.sh
 ```
 
 ### Quality Checklist

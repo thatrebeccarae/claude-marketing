@@ -2,16 +2,16 @@
 name: sync-repos
 description: "Manage public/private repository pairs. Verify parity, detect drift, run sync scripts, and validate no sensitive data leaks to the public repo. Use for projects that maintain separate dev and public repositories."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: devops
   domain: git
-  updated: 2026-03-19
-  tested: 2026-03-19
+  updated: "2026-03-19"
+  tested: "2026-03-19"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Sync Repos

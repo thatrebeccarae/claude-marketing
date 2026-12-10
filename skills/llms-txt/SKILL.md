@@ -2,16 +2,16 @@
 name: llms-txt
 description: "Generate and maintain llms.txt files for AI discoverability. Scans repos to create curated content maps that help AI answer engines surface your project accurately. Implements the llms.txt specification from Answer.AI."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.0.0
   category: seo
   domain: ai-seo
-  updated: 2026-03-19
-  tested: 2026-03-19
+  updated: "2026-03-19"
+  tested: "2026-03-19"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # llms.txt Generator

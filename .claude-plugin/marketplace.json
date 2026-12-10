@@ -1,0 +1,234 @@
+{
+  "name": "claude-marketing",
+  "owner": {
+    "name": "Rebecca Rae Barton",
+    "url": "https://github.com/thatrebeccarae"
+  },
+  "metadata": {
+    "description": "Open-source marketing skills for Claude Code: paid media, SEO and AI search, email and lifecycle, analytics, CRO, content, strategy, reporting, and vendor contracts."
+  },
+  "plugins": [
+    {
+      "name": "marketing-all",
+      "description": "All 57 skills in the catalog.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/ab-testing-framework",
+        "./skills/account-structure-review",
+        "./skills/aeo-geo-optimizer",
+        "./skills/brand-dna",
+        "./skills/brand-voice-guidelines",
+        "./skills/braze",
+        "./skills/cold-email-outreach",
+        "./skills/competitor-ads-analyst",
+        "./skills/content-creator",
+        "./skills/content-pipeline",
+        "./skills/content-workflow",
+        "./skills/copywriting-frameworks",
+        "./skills/cro-auditor",
+        "./skills/cross-platform-audit",
+        "./skills/customer-journey-mapping",
+        "./skills/data-viz-deck",
+        "./skills/dep-audit",
+        "./skills/email-composer",
+        "./skills/facebook-ads",
+        "./skills/frontend-design",
+        "./skills/github-readme",
+        "./skills/google-ads",
+        "./skills/google-analytics",
+        "./skills/google-tag-manager",
+        "./skills/html-report-builder",
+        "./skills/icp-research",
+        "./skills/klaviyo-analyst",
+        "./skills/klaviyo-developer",
+        "./skills/landing-page-optimizer",
+        "./skills/linkedin-ads",
+        "./skills/llms-txt",
+        "./skills/looker-studio",
+        "./skills/market-research",
+        "./skills/microsoft-ads",
+        "./skills/pricing-strategy",
+        "./skills/pro-deck-builder",
+        "./skills/pro-report-builder",
+        "./skills/programmatic-seo",
+        "./skills/release-notes",
+        "./skills/remotion-video",
+        "./skills/repo-health",
+        "./skills/repo-scaffold",
+        "./skills/research-digest",
+        "./skills/retention-churn-prevention",
+        "./skills/safe-push",
+        "./skills/schema-markup-generator",
+        "./skills/seo-content-writer",
+        "./skills/shopify",
+        "./skills/social-media-strategy",
+        "./skills/social-preview",
+        "./skills/sync-repos",
+        "./skills/tech-diagram",
+        "./skills/technical-seo-audit",
+        "./skills/tiktok-ads",
+        "./skills/utm-attribution-strategy",
+        "./skills/vendor-contract-review",
+        "./skills/wasted-spend-finder"
+      ]
+    },
+    {
+      "name": "paid-media",
+      "description": "Scored Google, Meta, and Microsoft Ads audits, LinkedIn and TikTok Ads, cross-platform audits, wasted spend, and account structure.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/account-structure-review",
+        "./skills/competitor-ads-analyst",
+        "./skills/cross-platform-audit",
+        "./skills/facebook-ads",
+        "./skills/google-ads",
+        "./skills/linkedin-ads",
+        "./skills/microsoft-ads",
+        "./skills/tiktok-ads",
+        "./skills/wasted-spend-finder"
+      ]
+    },
+    {
+      "name": "seo-ai-search",
+      "description": "Technical SEO audits, AEO/GEO optimization for AI search, schema markup, programmatic SEO, SEO content, and llms.txt.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/aeo-geo-optimizer",
+        "./skills/llms-txt",
+        "./skills/programmatic-seo",
+        "./skills/schema-markup-generator",
+        "./skills/seo-content-writer",
+        "./skills/technical-seo-audit"
+      ]
+    },
+    {
+      "name": "content",
+      "description": "Copywriting frameworks, content creation and pipelines, social media strategy, and email composition.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/content-creator",
+        "./skills/content-pipeline",
+        "./skills/content-workflow",
+        "./skills/copywriting-frameworks",
+        "./skills/email-composer",
+        "./skills/social-media-strategy"
+      ]
+    },
+    {
+      "name": "growth-conversion",
+      "description": "CRO audits, landing page optimization, and retention and churn prevention.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/cro-auditor",
+        "./skills/landing-page-optimizer",
+        "./skills/retention-churn-prevention"
+      ]
+    },
+    {
+      "name": "strategy-research",
+      "description": "Market research, ICP research, pricing strategy, journey mapping, brand DNA and voice, cold outreach, and research digests.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/brand-dna",
+        "./skills/brand-voice-guidelines",
+        "./skills/cold-email-outreach",
+        "./skills/customer-journey-mapping",
+        "./skills/icp-research",
+        "./skills/market-research",
+        "./skills/pricing-strategy",
+        "./skills/research-digest"
+      ]
+    },
+    {
+      "name": "email-lifecycle",
+      "description": "Klaviyo analyst and developer skills and Braze: flow audits, segmentation, deliverability, and integrations.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/braze",
+        "./skills/klaviyo-analyst",
+        "./skills/klaviyo-developer"
+      ]
+    },
+    {
+      "name": "analytics",
+      "description": "GA4, Google Tag Manager, Looker Studio, Shopify, A/B testing, and UTM and attribution strategy.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/ab-testing-framework",
+        "./skills/google-analytics",
+        "./skills/google-tag-manager",
+        "./skills/looker-studio",
+        "./skills/shopify",
+        "./skills/utm-attribution-strategy"
+      ]
+    },
+    {
+      "name": "creative-design",
+      "description": "Frontend design, technical diagrams, and programmatic video with Remotion.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/frontend-design",
+        "./skills/remotion-video",
+        "./skills/tech-diagram"
+      ]
+    },
+    {
+      "name": "reporting",
+      "description": "HTML decks and consulting reports, PPTX decks, and data visualization dashboards.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/data-viz-deck",
+        "./skills/html-report-builder",
+        "./skills/pro-deck-builder",
+        "./skills/pro-report-builder"
+      ]
+    },
+    {
+      "name": "legal-procurement",
+      "description": "Buyer-side review and drafting of martech and agency agreements: MSAs, order forms, SLAs, DPAs, and SOWs.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/vendor-contract-review"
+      ]
+    },
+    {
+      "name": "repo-tools",
+      "description": "Repo health, scaffolding, README generation, release notes, dependency audits, public/private sync, and safe push.",
+      "source": "./",
+      "strict": false,
+      "category": "marketing",
+      "skills": [
+        "./skills/dep-audit",
+        "./skills/github-readme",
+        "./skills/release-notes",
+        "./skills/repo-health",
+        "./skills/repo-scaffold",
+        "./skills/safe-push",
+        "./skills/social-preview",
+        "./skills/sync-repos"
+      ]
+    }
+  ]
+}

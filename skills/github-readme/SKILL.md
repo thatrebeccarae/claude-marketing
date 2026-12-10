@@ -2,16 +2,16 @@
 name: github-readme
 description: "Generate, audit, or update GitHub READMEs with project-type-aware structure, voice calibration, and SEO/AEO discoverability guidance. Three modes: generate (new), audit (check existing), update (patch). Detects repo type and adapts sections, tone, and badges accordingly."
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 2.0.0
   category: devops
   domain: github
-  updated: 2026-03-19
-  tested: 2026-03-19
+  updated: "2026-03-19"
+  tested: "2026-03-19"
   tested_with: "Claude Code v2.1"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # GitHub README Generator

@@ -415,7 +415,7 @@ a { color: inherit; text-decoration: none; }
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
-  <div class="detail-tested">Tested 2026-03-17 &middot; Claude Code v2.1</div>
+  <div class="detail-tested">Tested 2026-05-14 &middot; Claude Code v2.1, Klaviyo MCP API revision 2026-04-15</div>
   <div class="detail-capabilities"><h2>Capabilities</h2><ul><li>Flow Auditing &amp; Optimization</li><li>Segmentation Strategy</li><li>Campaign Strategy</li><li>Deliverability Management</li><li>Revenue Attribution &amp; Reporting</li><li>Event Schema Auditing</li><li>Integration Health Review</li><li>Profile Data Utilization Analysis</li></ul></div>
   <div class="detail-sources">
 <h2>Source Files</h2>
@@ -428,7 +428,26 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-body"><p>Expert-level guidance for Klaviyo email and SMS marketing from the <strong>marketing operations and analyst perspective</strong> — auditing, building, and optimizing flows, segments, campaigns, and integrations.</p>
 <blockquote>For API integration, SDK usage, event tracking implementation, webhooks, and developer patterns, see the <strong>klaviyo-developer</strong> skill.</blockquote>
 <h2>Install</h2>
+<h3>Step 1 — Install the skill</h3>
 <pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/klaviyo-analyst ~/.claude/skills/</code></pre>
+<h3>Step 2 — Connect the Klaviyo MCP (recommended)</h3>
+<p>This skill is designed around Klaviyo's <strong>official MCP server</strong>. Connect Claude to your Klaviyo account through OAuth — no local API key, no Python install. The setup path depends on which Claude surface you're using.</p>
+<p>#### For Claude Chat or Claude Cowork — use the Connector Directory</p>
+<p>Klaviyo is listed in Claude's Connector Directory (announced as part of the expanded Klaviyo + Anthropic integration on 2026-05-07). Setup takes about two minutes:</p>
+<p>1. Open Claude → <strong>Settings → Connectors → Browse Connectors</strong></p>
+<p>2. Search for <strong>Klaviyo</strong></p>
+<p>3. Click <strong>Connect</strong> and authenticate</p>
+<p><strong>Plan requirement:</strong> Connectors are available on Claude <strong>Pro, Max, Team, and Enterprise</strong> plans. Free plan users will need to use Claude Code or the local install path below.</p>
+<p>#### For Claude Code — register the remote MCP</p>
+<pre><code>claude mcp add klaviyo --transport http https://mcp.klaviyo.com/mcp</code></pre>
+<p>For audit-only sessions, append `?read-only=true` to disable all write tools at the protocol layer:</p>
+<pre><code>claude mcp add klaviyo --transport http &quot;https://mcp.klaviyo.com/mcp?read-only=true&quot;</code></pre>
+<p>#### For local install (CI containers, offline development)</p>
+<pre><code>claude mcp add klaviyo -e PRIVATE_API_KEY=pk_... -e READ_ONLY=true -- uvx klaviyo-mcp-server@latest</code></pre>
+<p><strong>Klaviyo-side requirement:</strong> Owner, Admin, or Manager role to authorize the connection.</p>
+<p>The MCP exposes 40+ tools across Accounts, Campaigns, Catalogs, Events, Flows, Groups, Profiles, Reporting, Templates, and Translations. See [REFERENCE.md](REFERENCE.md#mcp-server-reference) for the full tool inventory.</p>
+<h3>Step 3 — Fallback: local CLI scripts (optional)</h3>
+<p>If you need scripted CLI access for CI, cron, or headless reporting — install the Python requirements and provide a `KLAVIYO_API_KEY`. See the [Scripts (Fallback)](#scripts-fallback-local-cli) section below.</p>
 <h2>Core Capabilities</h2>
 <h3>Flow Auditing &amp; Optimization</h3>
 <ul>
@@ -499,6 +518,7 @@ a { color: inherit; text-decoration: none; }
 <p>9. <strong>Birthday/Anniversary</strong> — triggers on date property</p>
 <p>10. <strong>VIP/Loyalty</strong> — triggers on high-CLV segment entry</p>
 <h2>Workflow: Full Klaviyo Audit (4-Phase Deep Framework)</h2>
+<blockquote><strong>Cowork-ready:</strong> the 4-phase audit is built for unattended execution. With the Klaviyo connector active in Cowork (read-only mode), describe the outcome — _&quot;Audit my Klaviyo flows and tell me what's missing,&quot;_ _&quot;Pull last week's campaign and flow performance and write me a Monday digest,&quot;_ _&quot;Flag every flow with open rates under 20% and write a prioritized fix-it list&quot;_ — then step away. Cowork pulls the data, runs the analysis, writes the doc, and saves it to the right folder while you're in other meetings.</blockquote>
 <p>When asked to audit a Klaviyo account, follow this 4-phase framework:</p>
 <h3>Phase 1: Status Inventory</h3>
 <p>1. <strong>List/Segment/Flow/Campaign Inventory</strong> — Count and categorize all objects by status (live, draft, inactive)</p>
@@ -539,19 +559,11 @@ a { color: inherit; text-decoration: none; }
 <p>When evaluating Klaviyo SMS vs Attentive (common in audits):</p>
 <table><thead><tr><th>Capability</th><th>Klaviyo SMS</th><th>Attentive</th></tr></thead><tbody><tr><td>Email + SMS unified</td><td>Yes (native)</td><td>No (separate platform)</td></tr><tr><td>Shared segments</td><td>Yes</td><td>Requires sync</td></tr><tr><td>Unified attribution</td><td>Yes</td><td>Separate reporting</td></tr><tr><td>Conversational SMS</td><td>Limited</td><td>Strong (two-way)</td></tr><tr><td>Sign-up units</td><td>Basic (popup, form)</td><td>Advanced (two-tap, link-based)</td></tr><tr><td>AI features</td><td>Predictive analytics, smart send time</td><td>AI journeys, smart sending</td></tr><tr><td>Compliance</td><td>Built-in TCPA, quiet hours</td><td>Built-in + compliance team</td></tr><tr><td>Cost</td><td>Included in Klaviyo plan (per SMS)</td><td>Separate platform fee + per SMS</td></tr><tr><td>Best for</td><td>Unified email+SMS, simplicity</td><td>SMS-first strategy, high volume SMS</td></tr></tbody></table>
 <p><strong>Recommendation framework</strong>: Use Klaviyo SMS when email is the primary channel and SMS is supplementary (most B2B and mid-market DTC). Consider Attentive when SMS is a primary revenue channel (high-frequency DTC, mobile-first brands).</p>
-<h2>Repeatable Audit Workflow (MCP Tool Sequence)</h2>
-<p>When auditing an account via the Klaviyo MCP tools, follow this sequence:</p>
-<p>1. `klaviyo_get_account_details` — Account config, timezone, integrations</p>
-<p>2. `klaviyo_get_metrics` — Full event inventory (all metric names and IDs)</p>
-<p>3. `klaviyo_get_flows` — All flows with status</p>
-<p>4. `klaviyo_get_flow` (per flow) — Trigger details, actions, filters for each live flow</p>
-<p>5. `klaviyo_get_campaigns` — Recent campaigns with send dates</p>
-<p>6. `klaviyo_get_campaign_report` (per campaign) — Open/click/unsub/revenue metrics</p>
-<p>7. `klaviyo_get_flow_report` (per flow) — Revenue, conversion, engagement per flow</p>
-<p>8. `klaviyo_get_segments` + `klaviyo_get_segment` — Segment inventory and condition definitions</p>
-<p>9. `klaviyo_get_lists` — List inventory</p>
-<p>10. `klaviyo_get_catalog_items` — Catalog sync health check</p>
-<p>After data pull, analyze using the 4-Phase Deep Framework above.</p>
+<h2>Repeatable Audit Workflow (Klaviyo MCP Tool Sequence)</h2>
+<p>When auditing an account via the official <strong>Klaviyo MCP server</strong> (`https://mcp.klaviyo.com/mcp`), invoke tools in this order. All tools below are read-only and safe to run against production with the `?read-only=true` URL parameter set.</p>
+<table><thead><tr><th>Step</th><th>MCP Tool</th><th>Purpose</th></tr></thead><tbody><tr><td>1</td><td>`get_account_details`</td><td>Account config, timezone, integrations</td></tr><tr><td>2</td><td>`get_metrics`</td><td>Full event inventory (all metric names and IDs)</td></tr><tr><td>3</td><td>`get_metric` (per metric)</td><td>Property structure for key events (Placed Order, Started Checkout, Viewed Product)</td></tr><tr><td>4</td><td>`get_flows`</td><td>All flows with status</td></tr><tr><td>5</td><td>`get_flow` (per live flow)</td><td>Trigger details, actions, filters</td></tr><tr><td>6</td><td>`get_flow_report` (per flow)</td><td>Revenue, conversion, engagement per flow</td></tr><tr><td>7</td><td>`get_campaigns`</td><td>Recent campaigns with send dates</td></tr><tr><td>8</td><td>`get_campaign_report` (per campaign)</td><td>Open/click/unsub/revenue metrics</td></tr><tr><td>9</td><td>`get_segments` + `get_segment`</td><td>Segment inventory and condition definitions</td></tr><tr><td>10</td><td>`get_lists` + `get_list`</td><td>List inventory</td></tr><tr><td>11</td><td>`get_catalog_items`</td><td>Catalog sync health check</td></tr><tr><td>12</td><td>`query_metric_aggregates`</td><td>Time-series rollups (mirrors in-app Metric Reporting) for deliverability and revenue trend analysis</td></tr><tr><td>13</td><td>`get_events` (filtered)</td><td>Sample recent event payloads to inspect property structure and nested object usage</td></tr></tbody></table>
+<p>After the data pull, analyze using the 4-Phase Deep Framework above.</p>
+<p><strong>Note on write tools:</strong> the MCP also exposes write tools (`create_campaign`, `create_profile`, `update_profile`, `create_email_template`, `subscribe_profile_to_marketing`, `assign_template_to_campaign_message`, `upload_image_from_file`, `upload_image_from_url`, `create_event`, plus translations). For pure audit work, gate these by connecting with `?read-only=true`. Only enable writes if you're acting on a confirmed recommendation (e.g., assigning a template to a campaign you're building together with the user).</p>
 <h2>Integration Context</h2>
 <h3>E-commerce Platforms</h3>
 <ul>
@@ -581,7 +593,8 @@ a { color: inherit; text-decoration: none; }
 </ul>
 <h2>Analysis Examples</h2>
 <p>For complete analysis patterns, worked examples with sample output, and use cases, see [EXAMPLES.md](EXAMPLES.md).</p>
-<h2>Scripts</h2>
+<h2>Scripts (Fallback: Local CLI)</h2>
+<blockquote><strong>When to use these:</strong> scripted CLI access for CI/cron, headless reporting jobs, or environments where you can't connect the Klaviyo MCP (e.g., automated pipelines using `KLAVIYO_API_KEY` env vars). For interactive analysis in Claude Code/Chat/Cowork, prefer the MCP path above — it's faster, OAuth-authenticated, and exposes the same data.</blockquote>
 <p>The skill includes utility scripts for data fetching and analysis:</p>
 <h3>Fetch Klaviyo Data</h3>
 <pre><code># List all flows
@@ -615,6 +628,12 @@ python scripts/analyze.py --analysis-type deliverability
 python scripts/analyze.py --analysis-type revenue-attribution</code></pre>
 <p>The scripts handle API authentication, data fetching, and analysis. I'll interpret the results and provide actionable recommendations.</p>
 <h2>Troubleshooting</h2>
+<h3>MCP connection issues</h3>
+<p><strong>MCP not appearing in Claude:</strong> Verify the MCP is configured in your client and authenticated. For Claude Code, check `~/.claude.json` or your project-level MCP config. For Claude Chat, check Settings → Connectors.</p>
+<p><strong>OAuth permission denied:</strong> Your Klaviyo user role must be Owner, Admin, or Manager. Lower-permission users cannot authorize the MCP.</p>
+<p><strong>Write tools failing:</strong> Confirm the connection URL does not have `?read-only=true` set. If it does, write tools will be disabled by design — switch to a read-write URL for write actions.</p>
+<p><strong>Multi-account confusion:</strong> The MCP supports multi-account setups. If Claude pulls data from the wrong account, re-authenticate or check your active account in Klaviyo's UI.</p>
+<h3>Script (fallback) errors</h3>
 <p><strong>Authentication Error</strong>: Verify that:</p>
 <ul>
 <li>`KLAVIYO_API_KEY` is set as an environment variable or in a `.env` file</li>
@@ -636,6 +655,15 @@ python scripts/analyze.py --analysis-type revenue-attribution</code></pre>
 <p><strong>Import Errors</strong>: Install required packages:</p>
 <pre><code>pip install klaviyo-api python-dotenv pandas</code></pre>
 <h2>Security Notes</h2>
+<h3>When using the Klaviyo MCP (recommended)</h3>
+<ul>
+<li>The MCP uses OAuth — there's no API key to commit, rotate, or leak</li>
+<li>For audit-only work, gate with `?read-only=true` on the connection URL to disable all write tools</li>
+<li>Authorization is scoped to your Klaviyo user role (Owner / Admin / Manager) — least-privilege is enforced upstream</li>
+<li>Re-authentication is required if your role changes or the OAuth token expires</li>
+<li>Multi-account setups: confirm the active account before running tools that include write operations</li>
+</ul>
+<h3>When using the script fallback</h3>
 <ul>
 <li><strong>Never hardcode</strong> API keys in code or commit them to version control</li>
 <li>Store keys in environment variables or `.env` files</li>

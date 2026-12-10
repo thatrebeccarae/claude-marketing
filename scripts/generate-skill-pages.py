@@ -4,6 +4,9 @@ Generate static skill detail pages at docs/skill/{slug}.html.
 Each page has unique meta tags for SEO and renders the full skill detail.
 On the skills.html page, these load as modals via JS interception.
 
+Also writes docs/sitemap.xml and docs/llms.txt from the same catalog so the
+three never drift apart.
+
 Usage:
     python3 scripts/generate-skill-pages.py
 """
@@ -671,6 +674,61 @@ function copyInstall(btn) {{
 </html>'''
 
 
+def _first_sentence(text: str) -> str:
+    """First sentence of a skill description, without the trigger guidance."""
+    text = text.split(" Use when")[0].strip()
+    match = re.match(r"(.+?[.!?])(\s|$)", text)
+    return (match.group(1) if match else text).strip()
+
+
+def _last_modified(skill: dict) -> str:
+    return max(skill.get("updated", ""), skill.get("tested", ""))
+
+
+def write_sitemap(skills: list) -> None:
+    newest = max((_last_modified(s) for s in skills), default="")
+    entries = [(f"{BASE_URL}/", newest), (f"{BASE_URL}/skills.html", newest), (f"{BASE_URL}/quickstart.html", newest)]
+    entries += [(f"{BASE_URL}/skill/{s['slug']}.html", _last_modified(s)) for s in sorted(skills, key=lambda s: s["slug"])]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod in entries:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        if lastmod:
+            lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    (DOCS_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n")
+
+
+def write_llms_txt(catalog: dict) -> None:
+    skills = catalog.get("skills", [])
+    lines = [
+        "# claude-marketing",
+        "",
+        f"> {len(skills)} open-source (MIT) Claude Code skills, 3 agents, and an n8n GA4-to-GTM pipeline for "
+        "marketing teams. Each skill is a folder (SKILL.md, REFERENCE.md, EXAMPLES.md) in the Agent Skills "
+        "format, covering paid media, SEO and AI search, email and lifecycle, analytics, CRO, content, strategy, "
+        "reporting, vendor contracts, and repo tooling.",
+        "",
+        "Install in Claude Code: `/plugin marketplace add thatrebeccarae/claude-marketing`, then "
+        "`/plugin install marketing-all@claude-marketing`. Manual install: clone the repo and copy "
+        "`skills/<skill>` into `~/.claude/skills/`.",
+        "",
+        "## Docs",
+        "",
+        f"- [Quickstart]({BASE_URL}/quickstart.html): install steps, tool compatibility, troubleshooting",
+        f"- [Skill catalog]({BASE_URL}/skills.html): every skill by category",
+        f"- [catalog.json]({BASE_URL}/catalog.json): machine-readable metadata for every skill",
+        f"- [README]({REPO_URL}#readme): overview, skill packs, agents, workflows",
+    ]
+    for cat in catalog.get("categories", []):
+        lines += ["", f"## {cat['label']}", ""]
+        for skill in sorted(cat["skills"], key=lambda s: s["slug"]):
+            lines.append(f"- [{skill['slug']}]({BASE_URL}/skill/{skill['slug']}.html): {_first_sentence(skill.get('description', ''))}")
+    lines += ["", "## Optional", "", f"- [Changelog]({REPO_URL}/blob/main/CHANGELOG.md)", f"- [Contributing]({REPO_URL}/blob/main/CONTRIBUTING.md)"]
+    (DOCS_DIR / "llms.txt").write_text("\n".join(lines) + "\n")
+
+
 def main():
     with open(CATALOG_PATH) as f:
         catalog = json.load(f)
@@ -684,7 +742,11 @@ def main():
         output_path = OUTPUT_DIR / f"{slug}.html"
         output_path.write_text(html)
 
+    write_sitemap(skills)
+    write_llms_txt(catalog)
+
     print(f"Generated {len(skills)} skill detail pages in docs/skill/")
+    print("Generated docs/sitemap.xml and docs/llms.txt")
     for skill in skills:
         print(f"  docs/skill/{skill['slug']}.html")
 

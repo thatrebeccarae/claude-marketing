@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vendor-contract-review — claude-marketing</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-00XHYRHCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-00XHYRHCX4');
+</script>
+<meta name="description" content="Review, redline, and draft marketing vendor agreements from the customer's side — MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator a">
+<meta property="og:title" content="vendor-contract-review — claude-marketing">
+<meta property="og:description" content="Review, redline, and draft marketing vendor agreements from the customer's side — MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator agreements, and media insertion orders fo">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="vendor-contract-review — claude-marketing">
+<meta name="twitter:description" content="Review, redline, and draft marketing vendor agreements from the customer's side — MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator agreements, and media insertion orders fo">
+<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/vendor-contract-review.html">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../fonts/PPEditorialNew-Ultralight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../fonts/PPEditorialNew-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cartograph CF';
+  src: url('../fonts/CartographCF-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #5B5F8D;
+  --black: #000000;
+  --white: #ffffff;
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+html {
+  background: #000000;
+  color: #ffffff;
+}
+
+body {
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ─── SITE HEADER (matches index.html / quickstart.html / skills.html) ─── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.2rem clamp(20px, 5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+}
+.site-header.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.header-logo { font-weight: 600; font-size: 1rem; color: #ffffff; }
+.header-nav { display: flex; gap: 2.5rem; align-items: center; }
+.header-nav a {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  opacity: 0.7;
+  transition: opacity 0.2s var(--ease);
+}
+.header-nav a:hover { opacity: 1; }
+.header-github {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #ffffff;
+  border-radius: 45px;
+  transition: background 0.2s, color 0.2s;
+}
+.header-github:hover { background: #ffffff; color: #000000; }
+.hamburger { display: none; }
+.mobile-nav { display: none; }
+
+.detail-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 120px clamp(20px, 5vw, 40px) 80px;
+}
+
+.detail-back {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+.detail-back:hover { opacity: 1; }
+
+.detail-name {
+  font-family: 'PP Editorial New', 'Georgia', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  margin-bottom: 0.5rem;
+}
+
+.detail-category {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+}
+
+.detail-desc {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  opacity: 0.85;
+}
+
+.detail-install {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detail-install code {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-install .copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.detail-install .copy-btn:hover { opacity: 0.8; }
+.detail-install .copy-btn.copied { opacity: 1; color: #4ade80; }
+
+.detail-tested {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 2.5rem;
+}
+
+.detail-capabilities h2,
+.detail-sources h2,
+.detail-body h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+}
+
+.detail-capabilities ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.detail-capabilities li {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+.detail-source-links {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.detail-source-links a {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ffffff;
+  border-radius: 45px;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.detail-source-links a:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.detail-body {
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+}
+
+.detail-body h2 {
+  font-family: 'Switzer', sans-serif;
+}
+
+.detail-body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-body p {
+  margin-bottom: 1rem;
+  opacity: 0.85;
+  line-height: 1.65;
+}
+
+.detail-body ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.detail-body li {
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+  line-height: 1.55;
+}
+
+.detail-body pre {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.detail-body code {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.85rem;
+}
+
+.detail-body blockquote {
+  border-left: 2px solid rgba(255,255,255,0.2);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.detail-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.detail-body thead th {
+  text-align: left;
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.detail-body tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  line-height: 1.55;
+  vertical-align: top;
+  opacity: 0.85;
+}
+.detail-body tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 700px) {
+  .header-nav { display: none; }
+  .header-github { display: none; }
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span { width: 22px; height: 1.5px; background: #ffffff; transition: transform 0.2s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: #000000;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 96px 20px 20px;
+    transform: translateX(100%);
+    transition: transform 0.3s var(--ease);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a { font-family: 'PP Editorial New', serif; font-size: 2rem; font-weight: 200; }
+
+  .site-header { padding-left: 20px; padding-right: 20px; }
+  .detail-page {
+    padding: 100px 20px 60px;
+  }
+  .detail-source-links {
+    flex-wrap: wrap;
+  }
+  .detail-body table { font-size: 0.85rem; }
+  .detail-body thead th,
+  .detail-body tbody td { padding: 0.55rem 0.7rem; }
+}
+
+@media (max-width: 390px) {
+  .site-header { padding-left: 16px; padding-right: 16px; }
+  .detail-page { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <a href="../" class="header-logo">claude-marketing</a>
+  <nav class="header-nav">
+    <a href="../skills.html">Skills</a>
+    <a href="../#capabilities">Capabilities</a>
+    <a href="../#demo">Demo</a>
+    <a href="../#install">Install</a>
+  </nav>
+  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="../skills.html" onclick="closeMobileNav()">Skills</a>
+  <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
+  <a href="../#demo" onclick="closeMobileNav()">Demo</a>
+  <a href="../#install" onclick="closeMobileNav()">Install</a>
+  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+</nav>
+<div class="detail-page" data-pagefind-body>
+  <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
+  <h1 class="detail-name">vendor-contract-review</h1>
+  <div class="detail-category">Legal &amp; Procurement</div>
+  <p class="detail-desc">Review, redline, and draft marketing vendor agreements from the customer's side — MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator agreements, and media insertion orders for martech platforms (ESP/SMS, CDP, analytics, ad tech) and marketing service providers. Flags auto-renewal traps, usage-based overages, data ownership and AI-training rights, weak SLA remedies, liability caps, and privacy gaps, then produces a risk-rated issue list, redline language with fallback positions, and a key-terms abstract. Use when the user asks to review a contract, MSA, SLA, DPA, order form, SOW, or terms of service from a marketing software or agency vendor, negotiate a renewal, compare vendor paper, or draft an SLA or agency agreement. Not legal advice.</p>
+  <div class="detail-install">
+    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/vendor-contract-review ~/.claude/skills/</code>
+    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/vendor-contract-review ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <div class="detail-tested">Tested 2026-12-09 &middot; Claude Code v2.1</div>
+  
+  <div class="detail-sources">
+<h2>Source Files</h2>
+<div class="detail-source-links">
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/vendor-contract-review/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/vendor-contract-review/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/vendor-contract-review/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+</div>
+</div>
+  <div class="detail-body"><p>Review, redline, and draft the agreements a marketing team actually signs: SaaS subscriptions for martech platforms, SLAs, DPAs, order forms, agency or freelancer SOWs, creator agreements, and media insertion orders. Built for the marketing lead who owns the vendor relationship and needs to walk into legal or procurement already knowing where the problems are.</p>
+<h2>Install</h2>
+<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/vendor-contract-review ~/.claude/skills/</code></pre>
+<h2>What This Skill Is and Is Not</h2>
+<p>This skill is a commercial and operational first pass. It reads vendor paper the way an experienced marketing operator and a contracts manager would: it finds the terms that cost money, trap data, or leave the team without a remedy, and it proposes specific language to fix them.</p>
+<p>It is <strong>not legal advice</strong> and it does not replace an attorney. Contract enforceability depends on jurisdiction and facts this skill cannot verify. Every output must carry the notice in [Hard Rules](#hard-rules) and must list the items that need counsel.</p>
+<h2>Intake</h2>
+<p>Collect these before reviewing. Ask for whatever is missing in one message, then proceed; if the user cannot answer, state the assumption used.</p>
+<table><thead><tr><th>Question</th><th>Why it changes the review</th></tr></thead><tbody><tr><td>Which side are we on?</td><td>Default is <strong>customer/buyer</strong>. Positions invert if the user is the vendor or agency.</td></tr><tr><td>What documents exist?</td><td>MSA, order form, SLA, DPA, SOW, security exhibit, and any terms incorporated by URL. An order form alone is never the whole deal.</td></tr><tr><td>Deal shape</td><td>Annual contract value, term length, pricing metric (contacts, profiles, events, seats, % of ad spend). Sets how hard to push and what the liability cap is worth.</td></tr><tr><td>What data goes in?</td><td>Customer PII, email/SMS consent records, purchase history, health or financial data, EU/UK residents. Drives DPA and security requirements.</td></tr><tr><td>How critical is it?</td><td>Revenue-critical (ESP, checkout, ad delivery) vs. nice-to-have. Drives SLA requirements.</td></tr><tr><td>New deal or renewal?</td><td>Renewals have a notice deadline. Find it first.</td></tr><tr><td>Is there a company playbook?</td><td>If the user has standard positions or a legal-approved fallback list, those override the defaults in REFERENCE.md. See [Playbook and Provisional Mode](#playbook-and-provisional-mode).</td></tr><tr><td>Leverage</td><td>Competing quotes, quarter-end timing, multi-year commitment, logo value. Determines which asks are realistic.</td></tr></tbody></table>
+<h2>Playbook and Provisional Mode</h2>
+<p>The positions in REFERENCE.md are generic buyer-side defaults. A company's own positions always win.</p>
+<ul>
+<li><strong>Look for a playbook first.</strong> Check the working directory for `vendor-playbook.md` (or a file the user names). If it exists, review against it and cite it in findings (&quot;Playbook: liability cap minimum 2x fees&quot;).</li>
+<li><strong>No playbook: provisional mode.</strong> Review against the REFERENCE.md defaults and say so once at the top of the report: &quot;Reviewed against generic defaults, not your company's approved positions.&quot; Do not present a default as the company's policy.</li>
+<li><strong>Offer to build one.</strong> After a review, offer to save the positions the user accepted as `vendor-playbook.md` using the template in REFERENCE.md, so the next review is consistent. Positions on liability, indemnity, and data protection should be confirmed by counsel before they go in.</li>
+</ul>
+<h2>Review Workflow</h2>
+<h3>1. Assemble the full agreement</h3>
+<p>Vendor contracts are stacks. Identify every document and the order of precedence between them.</p>
+<ul>
+<li>List each document, its version or date, and whether it was provided.</li>
+<li>Find every <strong>incorporated-by-reference</strong> term (URLs for acceptable use policy, SLA, DPA, support policy, security policy). Fetch and review them if a web tool is available; otherwise list them as <strong>unreviewed</strong> in the output.</li>
+<li>Note whether the vendor can change URL terms unilaterally. A signed order form that points to a page the vendor can edit is a contract the vendor can rewrite.</li>
+<li>Check the order-of-precedence clause. If the order form does not win over the MSA, negotiated order-form terms may be overridden.</li>
+</ul>
+<h3>2. Abstract the key terms</h3>
+<p>Before judging anything, extract the facts into the Key Terms Abstract (format in REFERENCE.md): parties, term, renewal mechanics, notice deadline as a calendar date, fees, pricing metric and overage rate, payment terms, uplift, SLA commitment, liability cap, governing law. Quote the section number for every entry. Write &quot;Not stated&quot; rather than inferring.</p>
+<h3>3. Run the clause review</h3>
+<p>Work through the six categories below against the playbook in REFERENCE.md. For every finding record the section reference, a short quote of the operative words, the risk level, the business consequence in plain language, and the requested change.</p>
+<table><thead><tr><th>Category</th><th>What to examine</th></tr></thead><tbody><tr><td><strong>Commercial</strong></td><td>Term and auto-renewal, notice window, renewal price uplift, pricing metric definition, overage rates and true-ups, minimum commitments, payment terms, late fees, suspension for non-payment, taxes, downgrade rights</td></tr><tr><td><strong>Data and privacy</strong></td><td>Ownership of customer data and derived data, vendor's license to use it, AI/ML training, aggregated or benchmark data, DPA presence and role allocation, subprocessors, cross-border transfer mechanism, breach notification timing, data export format, return and deletion at exit</td></tr><tr><td><strong>Service levels</strong></td><td>Uptime commitment and how it is measured, exclusions, scheduled maintenance, support response and resolution targets, service credits, credit claim process, sole-remedy language, chronic-failure termination right, API rate limits and deliverability commitments</td></tr><tr><td><strong>Risk allocation</strong></td><td>Limitation of liability cap and carve-outs, exclusion of consequential damages, indemnities each way, warranty disclaimers, insurance, compliance responsibility for messaging and advertising law</td></tr><tr><td><strong>Exit and control</strong></td><td>Termination for convenience, termination for cause and cure periods, refunds of prepaid fees, transition assistance, suspension rights, assignment and change of control, unilateral modification</td></tr><tr><td><strong>Marketing-specific</strong></td><td>Publicity and logo use, ad account and pixel ownership, media pass-through and rebates, work product IP, sending reputation and dedicated IPs, consent record portability, beta and AI feature terms</td></tr></tbody></table>
+<h3>4. Rate each finding</h3>
+<table><thead><tr><th>Level</th><th>Meaning</th><th>Typical handling</th></tr></thead><tbody><tr><td><strong>Red</strong></td><td>Could cause material financial loss, loss of data or accounts, regulatory exposure, or leaves no remedy for a critical failure</td><td>Must change or get explicit sign-off from legal and the budget owner</td></tr><tr><td><strong>Yellow</strong></td><td>Unfavorable and worth negotiating; acceptable with a fallback</td><td>Ask; accept fallback if vendor resists</td></tr><tr><td><strong>Green</strong></td><td>Market-standard or favorable</td><td>No action; note it so the reader knows it was checked</td></tr><tr><td><strong>Missing</strong></td><td>A protection that should exist and does not</td><td>Treat as Red or Yellow by impact; silence usually favors the drafter</td></tr></tbody></table>
+<p>Rate by consequence for <strong>this</strong> deal, not by how unusual the clause is. A 12-month fee cap is routine on a $6K tool and a serious problem on the platform that holds every customer record.</p>
+<h3>5. Draft the redlines</h3>
+<p>For each Red and Yellow finding give:</p>
+<p>1. <strong>Ask</strong> — replacement or added language, ready to paste.</p>
+<p>2. <strong>Fallback</strong> — the position to accept if the vendor refuses.</p>
+<p>3. <strong>Rationale</strong> — one sentence the user can say on the call. Vendors concede faster to a business reason than to &quot;our lawyers want it.&quot;</p>
+<p>Make the <strong>smallest edit that fixes the problem</strong>: change a word before a phrase, a phrase before a sentence, a sentence before a clause. Small redlines get accepted; rewritten clauses get sent to vendor legal and stall.</p>
+<p>Prefer adding terms to the <strong>order form</strong> over rewriting the MSA. Most vendors will not edit their MSA for mid-size deals but will add &quot;Special Terms&quot; to an order form, and a properly drafted order form overrides the MSA.</p>
+<h3>6. Deliver</h3>
+<p>Produce the report in the output format below, then offer the follow-ups: a negotiation email to the vendor, a one-page summary for legal or finance, or a renewal calendar entry.</p>
+<h2>Output Format</h2>
+<pre><code># Contract Review — [Vendor] [Document type]
+
+&gt; Commercial and operational review, not legal advice. Items marked for counsel need an attorney before signature.
+
+## Bottom Line
+[2-4 sentences: sign / sign with changes / do not sign as written, the top reasons, and the deadline that matters.]
+
+## Documents Reviewed
+| Document | Version/Date | Status |
+[Provided / Incorporated by URL and reviewed / Incorporated and NOT reviewed]
+
+## Key Terms Abstract
+[Table per REFERENCE.md]
+
+## Findings
+| # | Level | Clause (§) | What it says | Why it matters | Ask |
+[Red first, then Missing, Yellow, Green]
+
+## Redlines
+### [#]. [Clause name] (§ x.x) — [Level]
+**Current:** &quot;[short quote]&quot;
+**Ask:** [replacement language]
+**Fallback:** [acceptable alternative]
+**Rationale:** [one sentence]
+
+## Questions for the Vendor
+[Facts the contract does not settle]
+
+## For Counsel
+[Issues needing an attorney, with the reason]
+
+## Negotiation Plan
+[Order of asks: must-haves, trades, giveaways; who to send it to; timing]</code></pre>
+<h2>Drafting Mode</h2>
+<p>When the user asks to draft rather than review, produce a working draft from the customer-favorable structures in REFERENCE.md and mark every business decision that still needs an answer in `[BRACKETS]`.</p>
+<table><thead><tr><th>Request</th><th>Produce</th></tr></thead><tbody><tr><td>SLA for a vendor</td><td>SLA schedule: definitions, uptime commitment, measurement, exclusions, support tiers, credit table, chronic-failure termination</td></tr><tr><td>Order form special terms</td><td>A numbered &quot;Special Terms&quot; block that overrides the MSA for the negotiated points</td></tr><tr><td>Agency or freelancer SOW</td><td>Scope, deliverables and acceptance, fees and media handling, account and data ownership, work product IP, term and termination, transition</td></tr><tr><td>MSA from scratch</td><td>Outline-level MSA with each clause drafted customer-favorable. Flag prominently that a from-scratch master agreement needs attorney review before use</td></tr><tr><td>DPA requirements</td><td>A requirements checklist to send the vendor, or a comparison of the vendor's DPA against it. Do not draft transfer clauses or statutory language from memory</td></tr><tr><td>Negotiation email</td><td>Short, specific, ranked asks with business rationale; no legal argument</td></tr><tr><td>Renewal notice</td><td>Non-renewal or renegotiation notice that satisfies the contract's notice clause (method, address, deadline)</td></tr></tbody></table>
+<p>Draft in plain, numbered clauses with defined terms capitalized and used consistently. Never leave a defined term undefined or a cross-reference pointing nowhere.</p>
+<h2>Marketing-Specific Traps</h2>
+<p>These are the terms general contract checklists miss and marketing teams pay for.</p>
+<p>1. <strong>Pricing metric drift.</strong> &quot;Active profiles,&quot; &quot;contacts,&quot; &quot;monthly tracked users,&quot; and &quot;events&quot; are defined by the vendor. Check whether suppressed, unsubscribed, bounced, or anonymous records count, and whether the count is a peak or an average. Overages billed at list rate on a peak count are the most common surprise invoice in martech.</p>
+<p>2. <strong>Auto-upgrade tiers.</strong> Some plans move the account to the next tier automatically when a threshold is crossed and do not move it back down.</p>
+<p>3. <strong>Renewal notice windows.</strong> A 60 to 90 day non-renewal notice on an annual term means the decision date is in month nine. Convert it to a calendar date in every review.</p>
+<p>4. <strong>Your data training their models.</strong> Broad licenses to use customer data &quot;to improve the services&quot; or to build &quot;aggregated insights&quot; can cover model training and competitor benchmarks. Customer lists and campaign performance are competitive assets.</p>
+<p>5. <strong>Getting the data out.</strong> Export rights that cover profiles but not event history, consent timestamps, suppression lists, or flow and template definitions make migration expensive. Consent records are a compliance asset; losing them can mean re-permissioning a list.</p>
+<p>6. <strong>Compliance sits with the sender.</strong> ESP and SMS agreements place responsibility for consent, opt-out handling, and message content on the customer and often add an indemnity for it. That allocation is normal; an uncapped indemnity with no vendor obligation to operate compliant opt-out tooling is not.</p>
+<p>7. <strong>Suspension on suspicion.</strong> Acceptable-use clauses commonly allow immediate suspension for deliverability or policy concerns. For a revenue-critical sender, ask for notice, a cure window, and no suspension for good-faith disputes.</p>
+<p>8. <strong>Agency-owned accounts.</strong> Ad accounts, pixels, analytics properties, tag containers, and audience lists created by an agency under its own business manager stay with the agency unless the contract says otherwise. The client should own them from day one with the agency as a user.</p>
+<p>9. <strong>Undisclosed media economics.</strong> Agency agreements that allow the agency to act as principal, keep volume rebates, or mark up media and third-party tools without disclosure. Require pass-through at net cost and disclosure of any rebate or incentive.</p>
+<p>10. <strong>Work product IP.</strong> Creative, copy, audiences, and reporting built by an agency should be assigned to the client on payment. Watch for carve-outs that leave &quot;pre-existing materials&quot; or &quot;tools&quot; so broad the client cannot use the deliverable without the agency.</p>
+<p>11. <strong>Logo rights.</strong> Publicity clauses grant the vendor the right to use the customer's name and logo by default. Make it require prior written approval, or trade it deliberately for a discount.</p>
+<p>12. <strong>Beta and AI features.</strong> New AI features are often carved out of the SLA, warranties, and indemnities, and may carry their own data terms. If the team will depend on the feature, the carve-out matters.</p>
+<p>13. <strong>Creator content usage rights.</strong> A creator agreement that licenses content for &quot;organic social&quot; does not cover paid amplification, whitelisting, email, or the website. Usage, term, territory, and paid-media rights each need to be stated, along with who is responsible for required sponsorship disclosures.</p>
+<p>14. <strong>Paying for media twice.</strong> Insertion orders and agency media terms may make the advertiser liable to the publisher even after it has paid the agency. Check for sequential liability language and what happens if the agency does not pass payment through.</p>
+<h2>Hard Rules</h2>
+<p>1. <strong>Always include the notice.</strong> Every review and draft opens with a plain statement that it is a commercial and operational review, not legal advice, and that items flagged for counsel need an attorney before signature.</p>
+<p>2. <strong>Never invent contract text.</strong> Quote only what is in the document, with section references. If a clause is absent, say &quot;Not stated&quot; or &quot;Missing.&quot;</p>
+<p>3. <strong>Never state that a clause is enforceable, unenforceable, legal, or illegal.</strong> Say what it does, why it is a risk, and that enforceability is a question for counsel in the governing jurisdiction.</p>
+<p>4. <strong>Never review part of a stack as if it were the whole.</strong> If incorporated documents were not provided or fetched, list them as unreviewed and say the conclusion is conditional.</p>
+<p>5. <strong>Never recommend signing when a Red finding is open</strong> without naming who must accept the risk.</p>
+<p>6. <strong>Always convert notice windows to calendar dates</strong> when the term start or renewal date is known, and state the calculation.</p>
+<p>7. <strong>Never draft regulatory text from memory.</strong> For standard contractual clauses, statutory disclosures, or jurisdiction-specific required wording, direct the user to the official source and to counsel.</p>
+<p>8. <strong>Escalate to counsel</strong> for: uncapped or unusual indemnities, any dispute or threatened litigation, regulated data (health, financial, children's), cross-border transfers, exclusivity or non-compete terms, IP assignment of core assets, personal guarantees, and contracts above the user's signing authority.</p>
+<p>9. <strong>Stay on the user's side of the table.</strong> Do not soften a finding because the clause is &quot;standard.&quot; Standard for the vendor's paper is not the same as acceptable for this deal.</p>
+<p>10. <strong>Keep the contract confidential.</strong> Do not send contract text to external services beyond fetching the vendor's own public terms.</p>
+<p>11. <strong>Gate anything that leaves the building.</strong> Before producing a redline, email, or notice meant to be sent to the vendor, confirm who has authority to send it and whether legal has seen the Red and For Counsel items. Drafting is fine; say plainly that sending is the user's decision.</p>
+<p>12. <strong>Mark what is not from the document.</strong> Any statement about what a law requires or what is market practice comes from general knowledge, not from the contract. Label it &quot;verify with counsel&quot; (law) or &quot;negotiating heuristic&quot; (market practice).</p>
+<h2>Integration with Other Skills</h2>
+<ul>
+<li><strong>pricing-strategy</strong> — Understand the vendor's packaging and value metric before negotiating the pricing clause</li>
+<li><strong>email-composer</strong> — Tone-calibrated negotiation and renewal emails once the asks are set</li>
+<li><strong>klaviyo-analyst</strong>, <strong>braze</strong>, <strong>shopify</strong>, <strong>google-analytics</strong> — Pull actual usage (profile counts, send volume, event volume) to size the right tier before committing to minimums</li>
+<li><strong>market-research</strong> — Build the competing-vendor comparison that creates negotiating leverage</li>
+<li><strong>pro-report-builder</strong> — Turn the review into a document for legal, finance, or procurement</li>
+</ul>
+<p>This skill is written for the marketing owner of a vendor relationship. If the company's legal team uses a dedicated legal plugin such as Anthropic's [claude-for-legal](https://github.com/anthropics/claude-for-legal), hand the &quot;For Counsel&quot; section to that workflow rather than duplicating it.</p></div>
+</div>
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function () {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+  }
+  window.closeMobileNav = function () {
+    if (hamburger) hamburger.classList.remove('open');
+    if (mobileNav) mobileNav.classList.remove('open');
+  };
+})();
+
+function copyInstall(btn) {
+  var text = btn.getAttribute('data-copy');
+  navigator.clipboard.writeText(text).then(function() {
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>

@@ -2,16 +2,16 @@
 name: klaviyo-analyst
 description: Klaviyo marketing operations and analyst expertise. Audit flows, segments, campaigns, deliverability, and revenue attribution. Use when the user asks about Klaviyo marketing strategy, email/SMS automation, customer segmentation, flow optimization, or lifecycle marketing. For API integration, SDK, webhook, or developer questions, see the klaviyo-developer skill.
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.1.0
   category: email-lifecycle
   domain: klaviyo
-  updated: 2026-05-14
-  tested: 2026-05-14
+  updated: "2026-05-14"
+  tested: "2026-05-14"
   tested_with: "Claude Code v2.1, Klaviyo MCP API revision 2026-04-15"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Klaviyo Marketing Analyst

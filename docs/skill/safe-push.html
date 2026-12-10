@@ -415,7 +415,7 @@ a { color: inherit; text-decoration: none; }
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
-  <div class="detail-tested">Tested 2026-03-20 &middot; Claude Code v2.1</div>
+  <div class="detail-tested">Tested 2026-05-08 &middot; Claude Code v2.1</div>
   
   <div class="detail-sources">
 <h2>Source Files</h2>
@@ -428,6 +428,12 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-body"><p>Pre-push hygiene check for GitHub repositories. Use when the user asks to push code, especially to public repos.</p>
 <h2>Trigger</h2>
 <p>When the user says &quot;push&quot;, &quot;safe push&quot;, &quot;push to GitHub&quot;, or runs `/safe-push`.</p>
+<h2>Install</h2>
+<p>The skill loads patterns from `~/.claude/safe-push-blocklist`. Copy the bundled template and customize:</p>
+<pre><code>cp safe-push-blocklist.template ~/.claude/safe-push-blocklist
+$EDITOR ~/.claude/safe-push-blocklist</code></pre>
+<p>The template includes commented-out examples for client names, hostnames, IP ranges, tracking IDs, and Slack token shapes. Replace them with values specific to your environment.</p>
+<p>If the file is missing, the skill runs with a warning instead of erroring — but personal pattern checks are skipped, so creating it is strongly recommended.</p>
 <h2>Procedure</h2>
 <h3>1. Classify the repo</h3>
 <pre><code># Check if public repo
@@ -437,37 +443,36 @@ test -f .public-repo &amp;&amp; echo &quot;PUBLIC&quot; || echo &quot;private or
 <p>If public (or pushing to a public remote): apply ALL checks below.</p>
 <p>If private: apply only the PII scan (step 2).</p>
 <h3>2. PII and secrets scan</h3>
+<p>Load your personal pattern list from `~/.claude/safe-push-blocklist` and scan against it. The same patterns apply to diff content (step 2) AND commit messages (step 3) — both run from the same source of truth.</p>
 <p><strong>Default mode</strong> — scan the diff against the target branch:</p>
-<pre><code>git diff origin/main...HEAD</code></pre>
-<p><strong>Full repo mode</strong> (`/safe-push --full`) — scan ALL tracked files, not just the diff. Use this for baseline audits, first-time pushes of existing repos, or periodic hygiene checks. Searches the entire working tree for blocked patterns:</p>
-<pre><code>git ls-files | xargs grep -n -E 'PATTERN' --include='*.md' --include='*.py' --include='*.js' --include='*.ts' --include='*.html' --include='*.sh' --include='*.json' --include='*.yml' --include='*.yaml'</code></pre>
-<p>Check for:</p>
+<pre><code># Load personal patterns (graceful fallback if file missing):
+if [ -f ~/.claude/safe-push-blocklist ]; then
+  PATTERNS=$(grep -v '^#' ~/.claude/safe-push-blocklist | grep -v '^$' | paste -sd '|' -)
+else
+  PATTERNS=&quot;&quot;
+  echo &quot;WARNING: ~/.claude/safe-push-blocklist not found. Personal pattern checks skipped.&quot;
+fi
+
+git diff origin/main...HEAD
+[ -n &quot;$PATTERNS&quot; ] &amp;&amp; git diff origin/main...HEAD | grep -nE &quot;$PATTERNS&quot; \
+  || echo &quot;NO MATCHES IN DIFF&quot;</code></pre>
+<p><strong>Full repo mode</strong> (`/safe-push --full`) — scan ALL tracked files, not just the diff. Use this for baseline audits, first-time pushes of existing repos, or periodic hygiene checks:</p>
+<pre><code>git ls-files | xargs grep -n -E &quot;$PATTERNS&quot; \
+  --include='*.md' --include='*.py' --include='*.js' --include='*.ts' \
+  --include='*.html' --include='*.sh' --include='*.json' \
+  --include='*.yml' --include='*.yaml'</code></pre>
+<p>Check for these categories (your `~/.claude/safe-push-blocklist` covers the regex-able ones):</p>
 <ul>
-<li>Email addresses (personal or client)</li>
-<li>Phone numbers</li>
+<li>Client names or internal project codenames</li>
+<li>Personal infrastructure: hostnames, internal directory names, device IDs, hardware models, self-hosted service names</li>
+<li>Email addresses (personal or client), phone numbers, addresses</li>
 <li>API keys, tokens, secrets (AWS, GitHub, Slack, Telegram, generic)</li>
 <li>Private IP addresses, internal hostnames</li>
 <li>Private key material</li>
-<li>Client names or internal project codenames</li>
-<li>Hardcoded credentials or passwords</li>
+<li>Slack tokens (`xoxb-`), Slack channel IDs</li>
+<li>Tracking IDs: GA4 (`G-XXXXXXXXXX`), GTM (`GTM-XXXXXXX`)</li>
 </ul>
-<p><strong>Client names and internal project codenames:</strong> Maintain a per-user blocklist at `~/.claude/safe-push-blocklist` (one pattern per line) and load it into the scan. Never hardcode real client names inside this skill file — that would defeat the purpose of the scan.</p>
-<p><strong>Infrastructure patterns (always blocked in public repos):</strong></p>
-<ul>
-<li>Private IP ranges: Tailscale (100.64.0.0/10), RFC 1918 LAN (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16)</li>
-<li>Hostnames and `.local` / `.lan` / `.internal` TLDs for any machine you run</li>
-<li>Internal directory names specific to your workstation (home dir subfolders, sync folder names)</li>
-<li>VLAN and network segment names</li>
-<li>Self-hosted service names (reverse proxies, databases, dashboards, workflow automation, file sync tools) when appearing in infra context</li>
-<li>Device and hardware serials (e.g., `^[A-Z0-9]{7,12}$`-shaped identifiers in config/doc files)</li>
-<li>Hardware model names in personal-infra context</li>
-<li>Docker paths, `.env` file references</li>
-<li>Slack bot tokens (`xoxb-`), Slack channel IDs (`C` + 10 alphanumerics)</li>
-<li>API keys and credentials for any self-hosted service</li>
-<li>SSH config details, private port mappings</li>
-<li>Hardcoded tracking IDs: GA4 measurement IDs (`G-XXXXXXXXXX`), GTM container IDs (`GTM-XXXXXXX`)</li>
-</ul>
-<p>Load your personal patterns from `~/.claude/safe-push-blocklist` rather than embedding them here.</p>
+<p>Edit `~/.claude/safe-push-blocklist` to maintain your personal patterns. Never hardcode real client names or infrastructure identifiers inside this skill file — the blocklist is the source of truth.</p>
 <p>If anything is found:</p>
 <ul>
 <li>List each finding with file, line number, and what was detected</li>
@@ -475,15 +480,23 @@ test -f .public-repo &amp;&amp; echo &quot;PUBLIC&quot; || echo &quot;private or
 <li>Do NOT push until resolved</li>
 </ul>
 <h3>3. Commit message audit</h3>
-<p>Review ALL commit messages in the push range:</p>
-<pre><code>git log origin/main..HEAD --format=&quot;%h %s&quot;</code></pre>
-<p>For public repos, flag:</p>
+<p>Review the FULL commit message — both subject (title) and body (description) — for every commit in the push range. Sensitive patterns can hide in either:</p>
+<pre><code># Print the full message (subject + body) for every commit:
+git log origin/main..HEAD --format=&quot;===%h %s===%n%b&quot;
+
+# Programmatically scan the full message text against the same
+# blocklist used for diff content (graceful fallback if file missing):
+if [ -f ~/.claude/safe-push-blocklist ]; then
+  PATTERNS=$(grep -v '^#' ~/.claude/safe-push-blocklist | grep -v '^$' | paste -sd '|' -)
+  git log origin/main..HEAD --format=&quot;%B&quot; | grep -nE &quot;$PATTERNS&quot; \
+    || echo &quot;NO MATCHES IN MESSAGES&quot;
+else
+  echo &quot;WARNING: ~/.claude/safe-push-blocklist not found. Personal pattern checks skipped on commit messages.&quot;
+fi</code></pre>
+<p>The same patterns from `~/.claude/safe-push-blocklist` that block diff content (step 2) ALSO block commit messages. Apply the full blocklist to BOTH title and body — not just the diff. For public repos, also flag:</p>
 <ul>
-<li>Any pattern from your `~/.claude/safe-push-blocklist` (client names, internal codenames)</li>
-<li>Infrastructure references: hostnames, VLAN names, internal paths, private IPs, self-hosted service names, device identifiers</li>
-<li>Hardware identifiers (model numbers, serials, device IDs)</li>
-<li>Internal URLs, private IPs, port numbers tied to services</li>
-<li>Personal info (email, phone, address)</li>
+<li>Personal info (email, phone, address) — categorical, not always pattern-matched</li>
+<li>Private repo names you own (e.g., upstream dev mirrors) — soft-warn, ask user before pushing</li>
 <li>Vague messages (&quot;fix&quot;, &quot;update&quot;, &quot;wip&quot;) — suggest rewrites</li>
 </ul>
 <p>If issues found, suggest interactive rebase to clean messages (with user approval).</p>
@@ -516,8 +529,17 @@ done</code></pre>
 <li>Repository: name and public/private status</li>
 <li>Branch(es) being pushed</li>
 <li>Number of commits</li>
+<li><strong>Full commit message preview</strong> for every commit in the push range (both title and body) — even on amended commits and commits authored in this session</li>
 <li>Any warnings from steps 2-4</li>
 <li>Push strategy (direct or staggered)</li>
+</ul>
+<p>Show the full commit messages with:</p>
+<pre><code>git log origin/main..HEAD --format=&quot;commit %h%n%n%s%n%n%b%n---&quot;</code></pre>
+<p>The user must visually confirm each message before push. This catches:</p>
+<ul>
+<li>Amended commits where the original audit no longer applies</li>
+<li>Body content that wasn't surfaced in step 3 because of grep gaps</li>
+<li>Anything authored ad-hoc in this session that didn't go through a content review</li>
 </ul>
 <p>Wait for explicit user confirmation before pushing.</p>
 <h3>6. Push and verify</h3>
@@ -528,9 +550,9 @@ git log origin/&lt;branch&gt; --oneline -5</code></pre>
 <p>Report success and the remote URL.</p>
 <h2>Configuration files</h2>
 <ul>
-<li><strong>User-level blocklist</strong> — `~/.claude/safe-push-blocklist`: one regex per line, personal strings that must never appear in public commits (client names, your hostnames, your internal paths). Load and scan against this list on every public push.</li>
-<li><strong>Repo-local `.pii-allowlist`</strong> — one regex per line, matches are excluded from the PII scan (used to allow false positives like example keys in docs)</li>
-<li><strong>Repo-local `.commit-msg-blocklist`</strong> — terms that should never appear in public commit messages for this repo specifically</li>
+<li><strong>`~/.claude/safe-push-blocklist`</strong> — Your personal pattern blocklist. One regex per line; comments start with `#`. Loaded on every `/safe-push` invocation. Edit this file to add or remove patterns; never hardcode patterns in this skill file. See <strong>Install</strong> above for setup.</li>
+<li><strong>Repo-local `.pii-allowlist`</strong> — One regex per line, matches are excluded from PII scan (used to allow false positives like example keys in docs).</li>
+<li><strong>Repo-local `.commit-msg-blocklist`</strong> — Terms that should never appear in public commit messages for this specific repo.</li>
 </ul>
 <h2>Notes</h2>
 <ul>

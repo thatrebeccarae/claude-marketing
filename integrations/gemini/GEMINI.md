@@ -333,6 +333,12 @@ UTM parameter strategy, campaign tracking, and marketing attribution modeling. B
 
 @./reference/utm-attribution-strategy.md
 
+## vendor-contract-review
+
+Review, redline, and draft marketing vendor agreements from the customer's side — MSAs, SaaS subscription terms, order forms, SLAs, DPAs, agency SOWs, creator agreements, and media insertion orders for martech platforms (ESP/SMS, CDP, analytics, ad tech) and marketing service providers. Flags auto-renewal traps, usage-based overages, data ownership and AI-training rights, weak SLA remedies, liability caps, and privacy gaps, then produces a risk-rated issue list, redline language with fallback positions, and a key-terms abstract. Use when the user asks to review a contract, MSA, SLA, DPA, order form, SOW, or terms of service from a marketing software or agency vendor, negotiate a renewal, compare vendor paper, or draft an SLA or agency agreement. Not legal advice.
+
+@./reference/vendor-contract-review.md
+
 ## wasted-spend-finder
 
 Systematic analysis of Google Ads and Meta advertising spend to identify wasted budget. Produces actionable exclusion lists with thematic categorization and statistical validation. Use when onboarding new accounts, performing monthly hygiene, or preparing for budget optimization.

@@ -2,16 +2,16 @@
 name: klaviyo-developer
 description: Klaviyo API and developer integration expertise. Event tracking, SDKs, webhooks, rate limits, OAuth, catalog sync, and code patterns. Use when the user asks about Klaviyo API, integrating with Klaviyo, tracking events, building custom integrations, webhook handling, or developer implementation. For marketing strategy, flow optimization, and campaign auditing, see the klaviyo-analyst skill.
 license: MIT
-origin: custom
-author: Rebecca Rae Barton
-author_url: https://github.com/thatrebeccarae
 metadata:
   version: 1.1.0
   category: email-lifecycle
   domain: klaviyo
-  updated: 2026-05-14
-  tested: 2026-05-14
+  updated: "2026-05-14"
+  tested: "2026-05-14"
   tested_with: "Claude Code v2.1, Klaviyo MCP API revision 2026-04-15"
+  origin: custom
+  author: Rebecca Rae Barton
+  author_url: https://github.com/thatrebeccarae
 ---
 
 # Klaviyo Developer

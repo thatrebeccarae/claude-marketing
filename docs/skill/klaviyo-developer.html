@@ -415,7 +415,7 @@ a { color: inherit; text-decoration: none; }
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
-  <div class="detail-tested">Tested 2026-03-17 &middot; Claude Code v2.1</div>
+  <div class="detail-tested">Tested 2026-05-14 &middot; Claude Code v2.1, Klaviyo MCP API revision 2026-04-15</div>
   <div class="detail-capabilities"><h2>Capabilities</h2><ul><li>API Authentication &amp; Versioning</li><li>Custom Event Tracking</li><li>Profile Management</li><li>Webhooks</li><li>SDK Usage &amp; Libraries</li><li>Catalog &amp; Product Feed Sync</li><li>Data Export &amp; Warehouse Sync</li></ul></div>
   <div class="detail-sources">
 <h2>Source Files</h2>
@@ -429,6 +429,11 @@ a { color: inherit; text-decoration: none; }
 <blockquote>For marketing strategy, flow auditing, segmentation, deliverability, and campaign optimization, see the <strong>klaviyo-analyst</strong> skill.</blockquote>
 <h2>Install</h2>
 <pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/klaviyo-developer ~/.claude/skills/</code></pre>
+<h2>MCP vs. SDK: When to Use Which</h2>
+<p>This skill is <strong>SDK-first by design</strong> — you're building production integrations against the Klaviyo API, not running ad-hoc queries. That said, Klaviyo's official MCP server is the right tool for parts of integration work, and you should know when to reach for it.</p>
+<table><thead><tr><th>Use the <strong>SDK</strong> (`klaviyo-api`) when…</th><th>Use the <strong>MCP</strong> (`https://mcp.klaviyo.com/mcp`) when…</th></tr></thead><tbody><tr><td>Writing production event-tracking code</td><td>Exploring an account's event schema before writing the integration</td></tr><tr><td>Building bulk import / sync pipelines</td><td>Sanity-checking that events landed with the right property shape</td></tr><tr><td>Implementing webhook handlers</td><td>Pulling a quick property inventory during integration design</td></tr><tr><td>Catalog sync jobs</td><td>Inspecting flow trigger conditions while debugging why an event isn't firing a flow</td></tr><tr><td>Anything in CI, cron, or a deployed service</td><td>Iterating on event schema design with the marketing analyst in the room</td></tr></tbody></table>
+<p>The MCP wraps the same API this skill targets, so the schema rules, rate limits, and nesting constraints below apply equally to MCP-driven calls. The MCP is currently pinned to API revision `2026-04-15` — keep that in mind if you're versioning your own SDK code against an older revision.</p>
+<p>For the full MCP tool inventory, OAuth setup, and read-only mode flag, see [REFERENCE.md](REFERENCE.md#mcp-server-reference). For audit/analyst work, see the <strong>klaviyo-analyst</strong> skill — it's built around the MCP.</p>
 <h2>Core Capabilities</h2>
 <h3>API Authentication &amp; Versioning</h3>
 <ul>
