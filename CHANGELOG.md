@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-09
+
 ### Added
 
 - **Claude Code plugin marketplace.** `.claude-plugin/marketplace.json` makes the repo installable with `/plugin marketplace add thatrebeccarae/claude-marketing`. One plugin per catalog category (`paid-media`, `seo-ai-search`, `content`, `growth-conversion`, `strategy-research`, `email-lifecycle`, `analytics`, `creative-design`, `reporting`, `legal-procurement`, `repo-tools`) plus `marketing-all`. The manifest is generated from `docs/catalog.json` by the new `scripts/build-marketplace.py`, and CI fails if it drifts.
