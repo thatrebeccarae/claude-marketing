@@ -244,7 +244,7 @@ function main() {
 
 ### Google Ads API (REST)
 ```
-Base URL: https://googleads.googleapis.com/v16/
+Base URL: https://googleads.googleapis.com/v26/
 
 # Authentication: OAuth 2.0 + Developer Token
 Headers:
