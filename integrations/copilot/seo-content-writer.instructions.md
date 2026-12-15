@@ -78,4 +78,4 @@ Follow the appropriate framework from REFERENCE.md. Ensure:
 ## Key Principles
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

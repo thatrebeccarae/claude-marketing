@@ -107,4 +107,4 @@ stub → draft → reviewed → approved → published → measured
 4. **Measure everything.** Track performance to inform future content decisions.
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

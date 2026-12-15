@@ -429,7 +429,7 @@ When conversion data looks off:
 > "Give me a scored audit of our Google Ads account with a health grade."
 
 **Analysis Steps:**
-1. Load `skills/shared/scoring-system.md` for scoring algorithm and `CHECKS.md` for the 74-check audit
+1. Load `SCORING.md` for scoring algorithm and `CHECKS.md` for the 74-check audit
 2. Evaluate each applicable check as PASS, WARNING, or FAIL based on account data
 3. Calculate category scores using severity multipliers and category weights
 4. Identify Quick Wins (Critical/High severity, ≤15 min fix time)

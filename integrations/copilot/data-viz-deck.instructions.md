@@ -70,4 +70,4 @@ COLORS = {
     "neutral":     "#8B949E",  # Slate -- no judgment
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

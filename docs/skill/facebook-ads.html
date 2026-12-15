@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="facebook-ads — claude-marketing">
 <meta name="twitter:description" content="Meta Ads (Facebook &amp; Instagram) platform expertise. Audit campaigns, audiences, creative strategy, pixel tracking, and CAPI. Use when the user asks about Facebook Ads, Instagram Ads, Meta Ads, social ">
-<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/facebook-ads.html">
+<link rel="canonical" href="https://dgtldept.github.io/claude-marketing/skill/facebook-ads.html">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
 <style>
 @font-face {
@@ -392,7 +392,7 @@ a { color: inherit; text-decoration: none; }
     <a href="../#demo">Demo</a>
     <a href="../#install">Install</a>
   </nav>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -402,7 +402,7 @@ a { color: inherit; text-decoration: none; }
   <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
   <a href="../#demo" onclick="closeMobileNav()">Demo</a>
   <a href="../#install" onclick="closeMobileNav()">Install</a>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
 </nav>
 <div class="detail-page" data-pagefind-body>
   <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
@@ -410,8 +410,8 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-category">Paid Media</div>
   <p class="detail-desc">Meta Ads (Facebook &amp; Instagram) platform expertise. Audit campaigns, audiences, creative strategy, pixel tracking, and CAPI. Use when the user asks about Facebook Ads, Instagram Ads, Meta Ads, social media advertising, Advantage+ campaigns, or Meta pixel/CAPI setup.</p>
   <div class="detail-install">
-    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/facebook-ads ~/.claude/skills/</code>
-    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/facebook-ads ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+    <code>claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install paid-media@claude-marketing</code>
+    <button class="copy-btn" data-copy="claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install paid-media@claude-marketing" title="Copy install command" onclick="copyInstall(this)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
@@ -420,14 +420,12 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-sources">
 <h2>Source Files</h2>
 <div class="detail-source-links">
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/facebook-ads/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/facebook-ads/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/facebook-ads/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/facebook-ads/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/facebook-ads/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/facebook-ads/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
 </div>
 </div>
   <div class="detail-body"><p>Expert-level guidance for Meta Ads — auditing, building, and optimizing campaigns across Facebook, Instagram, Messenger, and the Audience Network.</p>
-<h2>Install</h2>
-<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/facebook-ads ~/.claude/skills/</code></pre>
 <h2>Core Capabilities</h2>
 <h3>Campaign Auditing &amp; Optimization</h3>
 <ul>
@@ -540,7 +538,12 @@ a { color: inherit; text-decoration: none; }
 <p>8. <strong>Purchasers/converters must be excluded</strong> from prospecting campaigns.</p>
 <p>9. <strong>Special Ad Categories must be declared</strong> before campaign creation for Housing, Employment, Credit, and Financial Products.</p>
 <h2>Scored Audit</h2>
-<p>When performing an account audit, load `skills/shared/scoring-system.md` for the weighted scoring algorithm and `CHECKS.md` for the 46-check Meta Ads audit checklist. Produce a health score (0-100, grade A-F) with Quick Wins and a prioritized action plan.</p></div>
+<p>Any request for an audit, a health score, or a grade is a scored audit. Before scoring, read two files that sit in the same folder as this `SKILL.md`:</p>
+<ul>
+<li>`SCORING.md`: the weighted scoring algorithm, the rules for unknown results and evidence coverage, and the output format</li>
+<li>`CHECKS.md`: the 46-check Meta Ads audit checklist</li>
+</ul>
+<p>Do not produce a score without reading both. Score each check Pass, Warning, Fail, Unknown, or N/A. A check is Unknown when the data to decide it was not provided; never fail it, assume it passes, or estimate the missing input. Report evidence coverage beside the score, and below 60% coverage give a provisional score and the list of missing inputs in place of a grade. Output the health score (0-100), Quick Wins, the category breakdown, what was not assessed, and a prioritized action plan.</p></div>
 </div>
 <script>
 (function () {

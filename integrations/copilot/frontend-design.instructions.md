@@ -85,4 +85,4 @@ The key is commitment, not intensity. Maximalism executed fully works. Minimalis
 5. Store everything in CSS custom properties
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

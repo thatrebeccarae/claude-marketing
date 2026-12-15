@@ -90,4 +90,4 @@ P — PUSH: Drive to action with urgency
 ```
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

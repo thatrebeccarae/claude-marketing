@@ -92,4 +92,4 @@ CLV:CAC ratio target: >3:1
 ## Integration with Other Skills
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

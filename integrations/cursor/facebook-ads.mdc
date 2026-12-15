@@ -142,4 +142,9 @@ These constraints must never be violated in recommendations:
 
 ## Scored Audit
 
-When performing an account audit, load `skills/shared/scoring-system.md` for the weighted scoring algorithm and `CHECKS.md` for the 46-check Meta Ads audit checklist. Produce a health score (0-100, grade A-F) with Quick Wins and a prioritized action plan.
+Any request for an audit, a health score, or a grade is a scored audit. Before scoring, read two files that sit in the same folder as this `SKILL.md`:
+
+- `SCORING.md`: the weighted scoring algorithm, the rules for unknown results and evidence coverage, and the output format
+- `CHECKS.md`: the 46-check Meta Ads audit checklist
+
+Do not produce a score without reading both. Score each check Pass, Warning, Fail, Unknown, or N/A. A check is Unknown when the data to decide it was not provided; never fail it, assume it passes, or estimate the missing input. Report evidence coverage beside the score, and below 60% coverage give a provisional score and the list of missing inputs in place of a grade. Output the health score (0-100), Quick Wins, the category breakdown, what was not assessed, and a prioritized action plan.

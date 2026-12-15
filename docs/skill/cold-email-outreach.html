@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="cold-email-outreach — claude-marketing">
 <meta name="twitter:description" content="Cold email and outreach sequence design with personalization, deliverability optimization, follow-up cadence, and compliance (CAN-SPAM/GDPR). Use when the user asks about cold email, outreach sequence">
-<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/cold-email-outreach.html">
+<link rel="canonical" href="https://dgtldept.github.io/claude-marketing/skill/cold-email-outreach.html">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
 <style>
 @font-face {
@@ -392,7 +392,7 @@ a { color: inherit; text-decoration: none; }
     <a href="../#demo">Demo</a>
     <a href="../#install">Install</a>
   </nav>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -402,7 +402,7 @@ a { color: inherit; text-decoration: none; }
   <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
   <a href="../#demo" onclick="closeMobileNav()">Demo</a>
   <a href="../#install" onclick="closeMobileNav()">Install</a>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
 </nav>
 <div class="detail-page" data-pagefind-body>
   <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
@@ -410,8 +410,8 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-category">Strategy &amp; Research</div>
   <p class="detail-desc">Cold email and outreach sequence design with personalization, deliverability optimization, follow-up cadence, and compliance (CAN-SPAM/GDPR). Use when the user asks about cold email, outreach sequences, email prospecting, cold outreach, or email deliverability for outbound.</p>
   <div class="detail-install">
-    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/cold-email-outreach ~/.claude/skills/</code>
-    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/cold-email-outreach ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+    <code>claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install strategy-research@claude-marketing</code>
+    <button class="copy-btn" data-copy="claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install strategy-research@claude-marketing" title="Copy install command" onclick="copyInstall(this)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
@@ -420,14 +420,12 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-sources">
 <h2>Source Files</h2>
 <div class="detail-source-links">
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/cold-email-outreach/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/cold-email-outreach/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/cold-email-outreach/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/cold-email-outreach/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/cold-email-outreach/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/cold-email-outreach/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
 </div>
 </div>
   <div class="detail-body"><p>Design, optimize, and scale cold email outreach with high deliverability and compliance.</p>
-<h2>Install</h2>
-<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/cold-email-outreach ~/.claude/skills/</code></pre>
 <h2>Deliverability Fundamentals</h2>
 <h3>Authentication (Required)</h3>
 <table><thead><tr><th>Record</th><th>Purpose</th><th>Check</th></tr></thead><tbody><tr><td>SPF</td><td>Authorizes sending servers</td><td>`dig TXT domain.com`</td></tr><tr><td>DKIM</td><td>Cryptographic message signing</td><td>DKIM selector lookup</td></tr><tr><td>DMARC</td><td>Policy for failed auth</td><td>`dig TXT _dmarc.domain.com`</td></tr></tbody></table>

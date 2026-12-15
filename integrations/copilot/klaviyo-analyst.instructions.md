@@ -59,4 +59,4 @@ Expert-level guidance for Klaviyo email and SMS marketing from the **marketing o
 ## Key Benchmarks
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

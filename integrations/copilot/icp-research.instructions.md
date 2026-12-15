@@ -107,4 +107,4 @@ Discover where your ICP gathers online and extract their exact language.
 ```
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

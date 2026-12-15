@@ -1,6 +1,6 @@
 # Google Ads Audit Checklist
 
-<!-- Total Checks: 74 | Categories: 6 | See skills/shared/scoring-system.md for weights and algorithm -->
+<!-- Total Checks: 74 | Categories: 6 | See SCORING.md for weights and algorithm -->
 
 ## Quick Reference
 

@@ -79,4 +79,4 @@ If ambiguous, ask the user to confirm. Store as `project_type`.
 ## Step 3: Discoverability Audit
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

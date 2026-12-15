@@ -1,6 +1,6 @@
 # Meta Ads Audit Checklist
 
-<!-- Total Checks: 46 | Categories: 4 | See skills/shared/scoring-system.md for weights and algorithm -->
+<!-- Total Checks: 46 | Categories: 4 | See SCORING.md for weights and algorithm -->
 
 ## Quick Reference
 

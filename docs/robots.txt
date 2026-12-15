@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thatrebeccarae.github.io/claude-marketing/sitemap.xml
+Sitemap: https://dgtldept.github.io/claude-marketing/sitemap.xml

@@ -57,4 +57,4 @@ Rate each piece of content (1-5) on these dimensions:
 | **Quotability** | Meandering prose | Crisp, self-contained statements AI can extract |
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

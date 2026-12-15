@@ -65,4 +65,4 @@ Expert-level guidance for Microsoft Advertising — auditing, building, and opti
 ## Account Structure Best Practices
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

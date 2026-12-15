@@ -394,6 +394,44 @@ install_gemini() {
 # Main flow
 # ---------------------------------------------------------------------------
 
+# End-of-install star ask. Interactive runs ask once with an explicit y/n and
+# no default; a "y" stars through the GitHub CLI when it is installed and
+# signed in, otherwise the link is printed. Non-interactive runs (flag, CI,
+# piped input) print one plain line. Nothing is starred without a typed "y".
+STAR_REPO="dgtldept/claude-marketing"
+STAR_URL="https://github.com/${STAR_REPO}"
+
+ask_for_star() {
+  if [[ "$NON_INTERACTIVE" == "true" || ! -t 0 || ! -t 1 ]]; then
+    echo "  If this saves you time, a star helps others find it: ${STAR_URL}"
+    echo ""
+    return 0
+  fi
+
+  local answer=""
+  while [[ ! "$answer" =~ ^([Yy]|[Yy][Ee][Ss]|[Nn]|[Nn][Oo])$ ]]; do
+    echo "  New skills ship every Tuesday. Starring helps other marketers find this,"
+    printf "  and Watch → Releases tells you when new ones land. Star it now? [y/n] "
+    if ! IFS= read -r answer; then
+      echo ""
+      answer="n"
+    fi
+  done
+
+  if [[ "$answer" =~ ^[Yy] ]]; then
+    if command -v gh >/dev/null 2>&1 \
+      && gh auth status >/dev/null 2>&1 \
+      && gh api -X PUT "/user/starred/${STAR_REPO}" --silent >/dev/null 2>&1; then
+      echo "  Starred. Thank you."
+    else
+      echo "  Couldn't star from here (GitHub CLI not installed or not signed in)."
+      echo "  Star it at ${STAR_URL}"
+    fi
+  fi
+  echo "  Repo: ${STAR_URL}  (Watch → Custom → Releases to hear about new skills)"
+  echo ""
+}
+
 main() {
   echo ""
   echo "  dgtldept Skills — Multi-Tool Installer"
@@ -461,6 +499,8 @@ main() {
   fi
 
   [[ "$notes_shown" == "true" ]] && echo ""
+
+  ask_for_star
 }
 
 main "$@"

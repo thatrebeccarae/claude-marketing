@@ -71,4 +71,4 @@ B2B advertising on LinkedIn — campaigns, targeting, creative, Lead Gen Forms, 
 ## Audit Workflow
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

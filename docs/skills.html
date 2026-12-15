@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skills — claude-marketing">
 <meta name="twitter:description" content="Browse the full catalog of claude-marketing skills for paid media, brand intelligence, content creation, and analytics.">
-<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skills.html">
+<link rel="canonical" href="https://dgtldept.github.io/claude-marketing/skills.html">
 <link rel="preload" as="font" type="font/woff2" href="https://framerusercontent.com/assets/QFL0NYke1cBVShP30pbS7hysGc.woff2" crossorigin="anonymous">
 <link rel="preload" as="font" type="font/woff2" href="https://framerusercontent.com/assets/REECJPxYctsFxKQcUsJamXJJg.woff2" crossorigin="anonymous">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
@@ -1071,7 +1071,7 @@ a {
     <a href="./#demo">Demo</a>
     <a href="./#install">Install</a>
   </nav>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -1082,7 +1082,7 @@ a {
   <a href="./#capabilities" onclick="closeMobileNav()">Capabilities</a>
   <a href="./#demo" onclick="closeMobileNav()">Demo</a>
   <a href="./#install" onclick="closeMobileNav()">Install</a>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
 </nav>
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
@@ -1275,7 +1275,7 @@ a {
     const slug = skill.slug || skill.name;
     const href = './skill/' + slug + '.html';
     const tested = skill.tested ? 'Tested ' + skill.tested + (skill.tested_with ? ' · ' + skill.tested_with : '') : '';
-    const install = skill.install_command || skill.install || ('cp -r claude-marketing/skills/' + slug + ' ~/.claude/skills/');
+    const install = skill.install_command || '';
     return '<a class="skill-card" href="' + href + '">'
       + '<div class="skill-card-name">' + esc(skill.name) + '</div>'
       + '<div class="skill-card-category">' + esc(skill.category_label || skill.category || '') + '</div>'

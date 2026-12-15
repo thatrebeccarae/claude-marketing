@@ -60,4 +60,4 @@ If paths are omitted, prompt the user for them. Look for `.syncignore` or `scrip
    Capture stdout and stderr. If the script exits non-zero, report the error and stop.
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

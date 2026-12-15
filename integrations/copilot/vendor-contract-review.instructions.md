@@ -31,4 +31,4 @@ Collect these before reviewing. Ask for whatever is missing in one message, then
 The positions in REFERENCE.md are generic buyer-side defaults. A company's own positions always win.
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

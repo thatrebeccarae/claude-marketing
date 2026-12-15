@@ -48,4 +48,4 @@ Data Layer Variables (v2) are the correct pattern for capturing tracking values.
 Four consent parameters control how Google tags behave when users deny consent:
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

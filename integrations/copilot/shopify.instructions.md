@@ -69,4 +69,4 @@ Expert-level guidance for Shopify — optimizing store conversion, marketing int
 5. **GA4** — Web analytics (via GTM or Shopify Pixel API)
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

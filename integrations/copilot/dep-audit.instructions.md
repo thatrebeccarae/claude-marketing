@@ -102,4 +102,4 @@ Parse severity from results:
 ### 5. Cross-Repo Analysis (Multiple Repos)
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

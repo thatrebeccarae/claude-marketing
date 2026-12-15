@@ -1,6 +1,6 @@
 # Microsoft Ads Audit Checklist
 
-<!-- Total Checks: 30 | Categories: 5 | See skills/shared/scoring-system.md for weights and algorithm -->
+<!-- Total Checks: 30 | Categories: 5 | See SCORING.md for weights and algorithm -->
 
 ## Quick Reference
 

@@ -109,4 +109,4 @@ Pull data for the analysis period (typically 30-90 days):
 - Campaign/ad group settings for CPA benchmarks
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

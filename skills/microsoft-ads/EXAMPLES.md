@@ -558,7 +558,7 @@ For each campaign:
 > "Score my Microsoft Ads account. We imported from Google 3 months ago but haven't optimized it."
 
 **Analysis Steps:**
-1. Load `skills/shared/scoring-system.md` for scoring algorithm and `CHECKS.md` for the 30-check audit
+1. Load `SCORING.md` for scoring algorithm and `CHECKS.md` for the 30-check audit
 2. Evaluate each applicable check as PASS, WARNING, or FAIL based on account data
 3. Calculate category scores using severity multipliers and category weights
 4. Identify Quick Wins (Critical/High severity, ≤15 min fix time)

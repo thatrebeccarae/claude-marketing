@@ -75,4 +75,4 @@ Hub page: "[Category] Guide" (high authority)
 ### Cross-Linking Rules
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

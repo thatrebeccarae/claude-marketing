@@ -31,7 +31,7 @@ Gather business type, platforms, budgets, goals, and available data per the inta
 
 Use the Task tool to run platform audits simultaneously. Each audit task should:
 
-1. Load `skills/shared/scoring-system.md` for the scoring algorithm
+1. Load `SCORING.md` (in this skill's folder) for the scoring algorithm
 2. Load the platform-specific `CHECKS.md` for the audit checklist
 3. Load the platform-specific `SKILL.md` and `REFERENCE.md` for diagnostic context
 4. Evaluate each applicable check as PASS, WARNING, or FAIL
@@ -43,19 +43,19 @@ Use the Task tool to run platform audits simultaneously. Each audit task should:
 
 ```
 Task 1: Google Ads Audit
-  → Read skills/shared/scoring-system.md
+  → Read SCORING.md
   → Read skills/google-ads/CHECKS.md
   → Evaluate 74 checks against provided data
   → Calculate score → Write google-audit-results.md
 
 Task 2: Meta Ads Audit
-  → Read skills/shared/scoring-system.md
+  → Read SCORING.md
   → Read skills/facebook-ads/CHECKS.md
   → Evaluate 46 checks against provided data
   → Calculate score → Write meta-audit-results.md
 
 Task 3: Microsoft Ads Audit
-  → Read skills/shared/scoring-system.md
+  → Read SCORING.md
   → Read skills/microsoft-ads/CHECKS.md
   → Evaluate 30 checks against provided data
   → Calculate score → Write microsoft-audit-results.md
@@ -67,5 +67,15 @@ If the user only has 2 platforms, spawn only those 2 tasks.
 
 After all audit tasks complete:
 
+1. Read all `*-audit-results.md` files
+2. Extract per-platform scores and grades
+3. Calculate budget-weighted aggregate score:
+   ```
+   Aggregate = Σ(Platform_Score × Platform_Budget_Share)
+   ```
+4. Run cross-platform analysis (see Cross-Platform Analysis below)
+5. Merge Quick Wins from all platforms into a unified priority list
+6. Generate the unified report
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

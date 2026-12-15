@@ -62,4 +62,4 @@ Expert-level guidance for Meta Ads — auditing, building, and optimizing campai
 ## Campaign Structure (Modern Best Practice)
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

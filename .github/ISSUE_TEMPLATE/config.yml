@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/dgtldept/claude-marketing/discussions
+    about: Ask how to use a skill, or float an idea before writing it up as a request.

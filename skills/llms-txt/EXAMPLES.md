@@ -64,7 +64,7 @@
 
 ## Overview
 
-- [README](https://github.com/thatrebeccarae/claude-marketing#readme): What claude-marketing is, how to install skills, and the full category list
+- [README](https://github.com/dgtldept/claude-marketing#readme): What claude-marketing is, how to install skills, and the full category list
 - [Skill Catalog](CATALOG.md): Browsable catalog of all 50+ skills with descriptions and categories
 
 ## Featured Skills

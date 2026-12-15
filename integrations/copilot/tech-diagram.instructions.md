@@ -109,4 +109,4 @@ Horizontal row of KPI cards with large numbers, labels, and optional trend indic
 ## Anti-Patterns
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

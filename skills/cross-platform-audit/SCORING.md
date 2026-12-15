@@ -1,3 +1,5 @@
+<!-- Generated copy of shared/scoring-system.md. Edit that file and run scripts/sync-shared.py. -->
+
 # Audit Scoring System
 
 Shared scoring methodology for all audit-oriented skills in claude-marketing. Any skill that produces a health score should follow this system for consistency across platforms and cross-platform aggregation.
@@ -9,10 +11,28 @@ S_total = Σ(C_pass × W_sev × W_cat) / Σ(C_total × W_sev × W_cat) × 100
 ```
 
 - `C_pass` = check result: PASS = 1.0, WARNING = 0.5, FAIL = 0.0
+- `UNKNOWN` = the evidence needed to decide the check was not provided. Excluded from both numerator and denominator, and counted against evidence coverage (below)
 - `W_sev` = severity multiplier of the individual check
 - `W_cat` = category weight for that platform (sums to 100% per platform)
-- `N/A` checks are excluded from both numerator and denominator
+- `N/A` = the check does not apply to this account (for example, a Shopping check on an account with no Shopping campaigns). Excluded from both numerator and denominator, and from coverage
 - Result: 0-100 Health Score
+
+## Unknown Results and Evidence Coverage
+
+A score is only as good as the evidence behind it. Most audits run on partial data: an export without conversion settings, a screenshot of one campaign, no access to change history.
+
+- **Mark a check UNKNOWN when the data to decide it was not provided.** Never score it as a fail, never assume a pass, and never fill the gap with a benchmark or a typical value.
+- **Report evidence coverage next to every score:**
+
+```
+Coverage = Σ(W_sev × W_cat) of checks decided (PASS, WARNING, FAIL)
+         / Σ(W_sev × W_cat) of checks applicable (everything except N/A) × 100
+```
+
+- **Coverage of 60% or more:** report the score and grade, with coverage beside it.
+- **Coverage below 60%:** do not give a grade. Report the score as provisional, state the coverage, and lead with the list of inputs that would raise it.
+- **A category with no decided checks has no score.** Show it as "Not assessed", not as 0.
+- **List every UNKNOWN check** with the specific export, report, or setting that would decide it.
 
 ## Severity Multipliers
 
@@ -37,6 +57,8 @@ Thresholds use wider bands than academic scoring because ad account health is ty
 
 ## Category Weights by Platform
 
+The weights are practitioner judgment, not vendor guidance. They set what the score emphasizes.
+
 ### Google Ads
 
 | Category | Weight | Rationale |
@@ -52,8 +74,8 @@ Thresholds use wider bands than academic scoring because ad account health is ty
 
 | Category | Weight | Rationale |
 |----------|--------|-----------|
-| Pixel / CAPI Health | 30% | Post-iOS 14.5 signal resilience; 87% of advertisers have poor EMQ |
-| Creative Diversity & Fatigue | 30% | Creative drives ~70% of campaign results per Meta research |
+| Pixel / CAPI Health | 30% | Signal quality after iOS 14.5; event match quality and deduplication |
+| Creative Diversity & Fatigue | 30% | Creative is the largest lever the advertiser still controls |
 | Account Structure | 20% | Learning phase management, CBO/ABO, consolidation |
 | Audience & Targeting | 20% | Overlap detection, exclusions, first-party data utilization |
 
@@ -98,6 +120,7 @@ All audit skills producing a health score should output in this format:
 
 ```markdown
 ## Account Health Score: [SCORE]/100 (Grade [GRADE] — [LABEL])
+Evidence coverage: [XX]% ([N] of [M] applicable checks decided)
 
 ### Quick Wins (fix in ≤15 min, high impact)
 1. [Severity] Check description (estimated fix time)
@@ -111,6 +134,9 @@ All audit skills producing a health score should output in this format:
 
 ### Detailed Findings
 [Organized by category, each check showing PASS/WARNING/FAIL with evidence]
+
+### Not Assessed
+[Each UNKNOWN check and the export, report, or setting that would decide it]
 
 ### Prioritized Action Plan
 [Sorted by severity × impact, grouped into Immediate / This Week / This Month]
@@ -128,6 +154,7 @@ Each audit skill should have a `CHECKS.md` file with numbered, severity-tagged c
 - **Pass:** Criteria for PASS (1.0)
 - **Warning:** Criteria for WARNING (0.5)
 - **Fail:** Criteria for FAIL (0.0)
+- **Unknown:** applies to every check without being written out: the evidence was not provided
 - **Quick Win:** Yes/No (estimated fix time)
 ```
 
@@ -138,4 +165,6 @@ Check IDs use platform prefix + category abbreviation + number:
 
 ## How Skills Should Load This File
 
-Audit skills should read `skills/shared/scoring-system.md` when producing a health score. Load it alongside the skill-specific `CHECKS.md` at audit invocation. Non-audit skills should not load this file.
+Each audit skill carries its own copy of this file as `SCORING.md`, so the skill works when installed alone. Read `SCORING.md` alongside the skill's `CHECKS.md` when producing a health score.
+
+The source is `shared/scoring-system.md` at the repo root. Edit that file and run `python3 scripts/sync-shared.py`; do not edit the copies.

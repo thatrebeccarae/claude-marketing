@@ -2140,7 +2140,7 @@ Gather business type, platforms, budgets, goals, and available data per the inta
 
 Use the Task tool to run platform audits simultaneously. Each audit task should:
 
-1. Load `skills/shared/scoring-system.md` for the scoring algorithm
+1. Load `SCORING.md` (in this skill's folder) for the scoring algorithm
 2. Load the platform-specific `CHECKS.md` for the audit checklist
 3. Load the platform-specific `SKILL.md` and `REFERENCE.md` for diagnostic context
 4. Evaluate each applicable check as PASS, WARNING, or FAIL
@@ -2152,19 +2152,19 @@ Use the Task tool to run platform audits simultaneously. Each audit task should:
 
 ```
 Task 1: Google Ads Audit
-  → Read skills/shared/scoring-system.md
+  → Read SCORING.md
   → Read skills/google-ads/CHECKS.md
   → Evaluate 74 checks against provided data
   → Calculate score → Write google-audit-results.md
 
 Task 2: Meta Ads Audit
-  → Read skills/shared/scoring-system.md
+  → Read SCORING.md
   → Read skills/facebook-ads/CHECKS.md
   → Evaluate 46 checks against provided data
   → Calculate score → Write meta-audit-results.md
 
 Task 3: Microsoft Ads Audit
-  → Read skills/shared/scoring-system.md
+  → Read SCORING.md
   → Read skills/microsoft-ads/CHECKS.md
   → Evaluate 30 checks against provided data
   → Calculate score → Write microsoft-audit-results.md
@@ -2260,7 +2260,7 @@ This skill **orchestrates** the following skills — it does not replace them:
 | `microsoft-ads` | Provides CHECKS.md + diagnostic frameworks for Microsoft audit task |
 | `account-structure-review` | Complementary — run separately for deep structural analysis |
 | `wasted-spend-finder` | Complementary — run separately for detailed waste analysis with CSV output |
-| `shared/scoring-system.md` | Provides scoring algorithm used by all audit tasks |
+| `SCORING.md` | Scoring algorithm used by all audit tasks; a copy ships in each audit skill |
 | `pro-deck-builder` | Optional downstream — generates client-ready presentation |
 
 ## How to Use This Skill
@@ -2972,7 +2972,12 @@ These constraints must never be violated in recommendations:
 
 ## Scored Audit
 
-When performing an account audit, load `skills/shared/scoring-system.md` for the weighted scoring algorithm and `CHECKS.md` for the 46-check Meta Ads audit checklist. Produce a health score (0-100, grade A-F) with Quick Wins and a prioritized action plan.
+Any request for an audit, a health score, or a grade is a scored audit. Before scoring, read two files that sit in the same folder as this `SKILL.md`:
+
+- `SCORING.md`: the weighted scoring algorithm, the rules for unknown results and evidence coverage, and the output format
+- `CHECKS.md`: the 46-check Meta Ads audit checklist
+
+Do not produce a score without reading both. Score each check Pass, Warning, Fail, Unknown, or N/A. A check is Unknown when the data to decide it was not provided; never fail it, assume it passes, or estimate the missing input. Report evidence coverage beside the score, and below 60% coverage give a provisional score and the list of missing inputs in place of a grade. Output the health score (0-100), Quick Wins, the category breakdown, what was not assessed, and a prioritized action plan.
 
 ## frontend-design
 
@@ -3583,7 +3588,12 @@ These constraints must never be violated in recommendations:
 
 ## Scored Audit
 
-When performing an account audit, load `skills/shared/scoring-system.md` for the weighted scoring algorithm and `CHECKS.md` for the 74-check Google Ads audit checklist. Produce a health score (0-100, grade A-F) with Quick Wins and a prioritized action plan.
+Any request for an audit, a health score, or a grade is a scored audit. Before scoring, read two files that sit in the same folder as this `SKILL.md`:
+
+- `SCORING.md`: the weighted scoring algorithm, the rules for unknown results and evidence coverage, and the output format
+- `CHECKS.md`: the 74-check Google Ads audit checklist
+
+Do not produce a score without reading both. Score each check Pass, Warning, Fail, Unknown, or N/A. A check is Unknown when the data to decide it was not provided; never fail it, assume it passes, or estimate the missing input. Report evidence coverage beside the score, and below 60% coverage give a provisional score and the list of missing inputs in place of a grade. Output the health score (0-100), Quick Wins, the category breakdown, what was not assessed, and a prioritized action plan.
 
 ## google-analytics
 
@@ -5818,7 +5828,12 @@ These constraints must never be violated in recommendations:
 
 ## Scored Audit
 
-When performing an account audit, load `skills/shared/scoring-system.md` for the weighted scoring algorithm and `CHECKS.md` for the 30-check Microsoft Ads audit checklist. Produce a health score (0-100, grade A-F) with Quick Wins and a prioritized action plan.
+Any request for an audit, a health score, or a grade is a scored audit. Before scoring, read two files that sit in the same folder as this `SKILL.md`:
+
+- `SCORING.md`: the weighted scoring algorithm, the rules for unknown results and evidence coverage, and the output format
+- `CHECKS.md`: the 30-check Microsoft Ads audit checklist
+
+Do not produce a score without reading both. Score each check Pass, Warning, Fail, Unknown, or N/A. A check is Unknown when the data to decide it was not provided; never fail it, assume it passes, or estimate the missing input. Report evidence coverage beside the score, and below 60% coverage give a provisional score and the list of missing inputs in place of a grade. Output the health score (0-100), Quick Wins, the category breakdown, what was not assessed, and a prioritized action plan.
 
 ## pricing-strategy
 

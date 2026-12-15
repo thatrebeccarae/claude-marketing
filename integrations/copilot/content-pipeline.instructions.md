@@ -99,4 +99,4 @@ Resume from any stage by pointing to existing files.
 ## Integration with Other Skills
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

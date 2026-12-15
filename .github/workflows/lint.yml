@@ -109,7 +109,7 @@ jobs:
               print("No skill directories found, skipping.")
               sys.exit(0)
 
-          required = ["SKILL.md", "REFERENCE.md", "EXAMPLES.md"]
+          required = ["SKILL.md", "REFERENCE.md", "EXAMPLES.md", "LICENSE"]
           missing = []
 
           for skill_path in skill_files:
@@ -183,7 +183,7 @@ jobs:
       - name: File count consistency
         if: always()
         run: |
-          SKILL_COUNT=$(ls -1 skills/ | grep -v '^shared$' | while read -r d; do [ -f "skills/$d/SKILL.md" ] && echo "$d"; done | wc -l | tr -d ' ')
+          SKILL_COUNT=$(ls -1 skills/ | while read -r d; do [ -f "skills/$d/SKILL.md" ] && echo "$d"; done | wc -l | tr -d ' ')
           CURSOR_COUNT=$(ls -1 integrations/cursor/*.mdc 2>/dev/null | wc -l | tr -d ' ')
           COPILOT_COUNT=$(ls -1 integrations/copilot/*.instructions.md 2>/dev/null | wc -l | tr -d ' ')
           GEMINI_COUNT=$(ls -1 integrations/gemini/reference/*.md 2>/dev/null | wc -l | tr -d ' ')
@@ -318,4 +318,20 @@ jobs:
         run: |
           python3 scripts/collect-metadata.py
           python3 scripts/build-marketplace.py --check
+
+      - name: Site pages agree with the catalog
+        run: |
+          python3 scripts/check-site.py
+
+      - name: Drift detection — generated install block in SKILL.md
+        run: |
+          python3 scripts/build-skill-landing.py --check
+
+      - name: Drift detection — shared reference copies
+        run: |
+          python3 scripts/sync-shared.py --check
+
+      - name: Drift detection — README Skills section
+        run: |
+          python3 scripts/check-readme-skills.py
 

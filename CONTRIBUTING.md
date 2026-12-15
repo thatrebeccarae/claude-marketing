@@ -4,7 +4,7 @@ Thanks for your interest in contributing to claude-marketing. Whether it's a bug
 
 ## What We're Looking For
 
-- **Bug reports** — something broken? [Open an issue](https://github.com/thatrebeccarae/claude-marketing/issues/new?template=bug_report.md)
+- **Bug reports** — something broken? [Open an issue](https://github.com/dgtldept/claude-marketing/issues/new?template=bug_report.md)
 - **Skill suggestions** — ideas for new skills or improvements to existing ones
 - **Documentation fixes** — typos, unclear instructions, missing steps
 - **New skills** — production-tested skills for marketing platforms, analytics, or data visualization
@@ -60,6 +60,7 @@ After adding or removing a skill, regenerate the derived files:
 python3 scripts/collect-metadata.py
 python3 scripts/generate-skill-pages.py
 python3 scripts/build-marketplace.py
+python3 scripts/build-skill-landing.py
 bash scripts/convert.sh
 ```
 
@@ -73,6 +74,68 @@ Before submitting, verify:
 - [ ] No API keys, secrets, or PII in any files
 - [ ] Scripts include input validation and error handling
 - [ ] Works without MCP servers (graceful degradation if no live API access)
+- [ ] Meets the [Skill Standard](#skill-standard): description, output rules, dated platform facts, trigger test
+
+## Skill Standard
+
+New skills and rewrites follow these rules. Existing skills are being brought up to them release by release.
+
+### Description (frontmatter)
+
+The description decides whether Claude loads the skill, so write it as a trigger, not a summary.
+
+- 500 characters or fewer.
+- Say what the skill does in one clause, then name the situations and questions it answers ("Use when the user asks why Shopping impressions dropped, ...").
+- Name the neighboring skill to use instead for the nearest out-of-scope request ("For feed disapprovals, use `google-merchant-center`").
+- Do not trigger on bare generic words such as "analytics" or "performance".
+
+### Install block
+
+Every `SKILL.md` has a `## Install` heading followed by a generated block between `<!-- landing:start -->` and `<!-- landing:end -->` markers. Do not write or edit it by hand. Add the heading, then run:
+
+```bash
+python3 scripts/collect-metadata.py
+python3 scripts/build-marketplace.py
+python3 scripts/build-skill-landing.py
+```
+
+Setup steps specific to the skill (connecting an MCP server, a config file) go under the block as `###` headings.
+
+### Output rules
+
+Every skill that analyzes an account, site, or document states these rules in its own words.
+
+- **Separate what is known from what is inferred.** Findings come from the data provided. Hypotheses are labeled as hypotheses. Missing inputs are listed.
+- **Never estimate a missing input.** If a number, export, or setting was not provided, say it is missing and what it would change. Do not fill it with a benchmark.
+- **Label estimates.** A figure the skill calculates or assumes carries the word "estimate" and its basis.
+- **Give a fixed output format** (sections or a table) so two runs on the same input can be compared.
+
+### Audit checks
+
+- Each check resolves to **Pass**, **Fail**, **Unknown**, or **N/A**. Unknown means the evidence to decide was not available. It is not a fail and is not scored as one.
+- Report evidence coverage (checks decided out of checks applicable) next to the score. A score built on low coverage says so.
+- Thresholds that come from a vendor carry a source. Thresholds that are practitioner judgment are labeled as that.
+
+### Platform facts
+
+- Any fact that a vendor can change (feature names, limits, API versions, policy dates) carries the date it was last checked, as `(checked YYYY-MM)`, and comes from the vendor's own documentation.
+- Do not hard-code API versions in prose where "the current version" will do.
+- The `tested` date in frontmatter is the last date the skill was run end to end, not the last edit.
+
+### Reference routing
+
+When `REFERENCE.md` passes about 300 lines, split it into `references/<topic>.md` files and add a routing table to `SKILL.md` that says which file to read for which task. Claude then loads only what the task needs. `REFERENCE.md` stays as the index.
+
+### Trigger test
+
+Each skill ships `evals/triggers.json` with at least three prompts: one that names the skill's subject directly, one that describes the problem without naming it, and one near miss that belongs to a neighboring skill.
+
+```json
+{
+  "should_trigger": ["Why did my Shopping impressions drop last week?"],
+  "should_not_trigger": ["Audit my Meta Ads account"]
+}
+```
 
 ## Pull Request Process
 
@@ -113,16 +176,16 @@ If someone's behavior makes contributing feel unwelcome, email **security@rebecc
 
 ## Shared References
 
-Cross-skill reference files live in `skills/shared/`. These provide shared data and conventions that multiple skills can load:
+Reference files used by more than one skill live once in `shared/` at the repo root and are copied into each skill that uses them by `scripts/sync-shared.py`. A skill must work when installed alone, so it never reads a file outside its own folder.
 
-| File | Purpose | Used By |
+| Source | Copied into each skill as | Purpose |
 |------|---------|---------|
-| `scoring-system.md` | Weighted audit scoring algorithm, severity multipliers, grade thresholds | All audit-oriented skills |
+| `shared/scoring-system.md` | `SCORING.md` | Weighted audit scoring, unknown results and evidence coverage, grade thresholds |
 
 ### Reference Loading Convention
 
 - Skills always load their own `REFERENCE.md` at invocation
-- Skills may load files from `skills/shared/` when they need cross-cutting data (scoring, benchmarks)
+- Skills load shared material from the copy in their own folder (for example `SCORING.md`), never from `shared/` or another skill's folder. Edit the source in `shared/`, then run `python3 scripts/sync-shared.py`
 - Skills should **never** load another skill's `REFERENCE.md` directly
 - Reference files should be optimized for token efficiency (tables over paragraphs, no redundancy)
 
@@ -150,7 +213,7 @@ IDs use platform prefix + category abbreviation + number:
 
 ### Scored Output
 
-When a skill has CHECKS.md, it should produce a health score (0-100, grade A-F) using the algorithm in `skills/shared/scoring-system.md`. Output must include Quick Wins, Category Breakdown, and Prioritized Action Plan sections.
+When a skill has CHECKS.md, it should produce a health score (0-100, grade A-F) using the algorithm in the skill's `SCORING.md`. Output must include Quick Wins, Category Breakdown, and Prioritized Action Plan sections.
 
 ## Hard Rules
 
@@ -174,4 +237,4 @@ The `cross-platform-audit` skill is the reference implementation. Future orchest
 - Sub-tasks must be **independent** — they should not depend on each other's output
 - Each sub-task should produce a **self-contained result** that the orchestrator can read and merge
 - The orchestrator is responsible for **cross-cutting analysis** that spans multiple sub-task results
-- Sub-tasks should load `skills/shared/scoring-system.md` for consistent scoring across platforms
+- Sub-tasks should load `SCORING.md` for consistent scoring across platforms

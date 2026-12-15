@@ -85,4 +85,4 @@ For each stage, document:
 ## Persona-Based Journeys
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

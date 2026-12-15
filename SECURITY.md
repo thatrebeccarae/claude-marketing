@@ -31,7 +31,7 @@ Scripts that make HTTP requests validate URLs against allowlists of known API en
 
 ### Read-Only API Access
 
-All API access defaults to **read-only scopes**. The Klaviyo MCP server runs with `READ_ONLY=true` by default. Write scopes are only needed for developer integration tasks and must be explicitly enabled.
+Read-only access is something you choose; it is not automatic. For audits, create read-only API keys. For Klaviyo, add `?read-only=true` to the remote MCP server address, or set `READ_ONLY=true` for the local server, as shown in the Klaviyo Analyst skill. Write access is only needed for developer integration tasks.
 
 ### No PII Beyond Aggregates
 

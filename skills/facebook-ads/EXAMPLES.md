@@ -473,7 +473,7 @@ Instead of asking **"What's a good CTR?"** ask **"Our Feed CTR is 1.8% but Stori
 > "Score my Meta Ads account health and tell me what to fix first."
 
 **Analysis Steps:**
-1. Load `skills/shared/scoring-system.md` for scoring algorithm and `CHECKS.md` for the 46-check audit
+1. Load `SCORING.md` for scoring algorithm and `CHECKS.md` for the 46-check audit
 2. Evaluate each applicable check as PASS, WARNING, or FAIL based on account data
 3. Calculate category scores using severity multipliers and category weights
 4. Identify Quick Wins (Critical/High severity, ≤15 min fix time)

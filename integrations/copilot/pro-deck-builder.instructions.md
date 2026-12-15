@@ -83,4 +83,4 @@ The user picks one mode for the entire deck. Never mix modes within a deck.
 ### Light Mode (Reports/Data-Heavy)
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

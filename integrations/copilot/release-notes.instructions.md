@@ -90,4 +90,4 @@ Present the suggestion with reasoning. The human decides the final version.
 ### Step 6 — Format the changelog entry
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

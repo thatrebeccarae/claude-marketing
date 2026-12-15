@@ -64,4 +64,4 @@ Expert-level guidance for Google Ads — auditing, building, and optimizing sear
 ## Account Structure Best Practices
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

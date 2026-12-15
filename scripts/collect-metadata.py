@@ -17,7 +17,28 @@ from pathlib import Path
 
 
 SKILLS_DIR = Path(__file__).parent.parent / "skills"
-SKIP_DIRS = {"shared"}
+
+
+def _plugin_names() -> dict:
+    """Category key -> plugin name, read from build-marketplace.py so the two never disagree."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_marketplace", Path(__file__).parent / "build-marketplace.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {key: name for key, (name, _desc) in mod.PLUGINS.items()}
+
+
+PLUGIN_NAMES = _plugin_names()
+MARKETPLACE_REPO = "dgtldept/claude-marketing"
+
+
+def install_command(category_key: str) -> str:
+    """Shell form of the plugin install, so the site can offer it as one copyable line."""
+    plugin = PLUGIN_NAMES.get(category_key)
+    if plugin is None:
+        sys.exit(f"ERROR: category '{category_key}' has no plugin in scripts/build-marketplace.py")
+    return f"claude plugin marketplace add {MARKETPLACE_REPO} && claude plugin install {plugin}@claude-marketing"
+SKIP_DIRS = set()
 
 # Category display names and order
 CATEGORIES = {
@@ -136,7 +157,8 @@ def collect_skills() -> list:
             "has_scripts": (skill_dir / "scripts").is_dir(),
             "has_reference": (skill_dir / "REFERENCE.md").exists(),
             "has_examples": (skill_dir / "EXAMPLES.md").exists(),
-            "install_command": f"git clone https://github.com/thatrebeccarae/claude-marketing.git && cp -r claude-marketing/skills/{skill_dir.name} ~/.claude/skills/",
+            "plugin": PLUGIN_NAMES.get(category_key, ""),
+            "install_command": install_command(category_key),
         }
 
         skills.append(skill)

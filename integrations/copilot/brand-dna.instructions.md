@@ -62,4 +62,4 @@ If a secondary page returns 404 or redirects to homepage, continue with fewer pa
 Analyze hero headline, subheadline, about page intro, and CTA button text:
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

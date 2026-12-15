@@ -95,4 +95,4 @@ Generate a `<script type="application/ld+json">` block with all required and rec
 ### HowTo
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

@@ -98,4 +98,4 @@ Cover Page (dark) → Table of Contents → Executive Summary → Findings (3-6 
 ## Component Library
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

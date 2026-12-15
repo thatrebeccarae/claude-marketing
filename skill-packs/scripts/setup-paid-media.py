@@ -21,6 +21,8 @@ import argparse
 import getpass
 from pathlib import Path
 
+from star_prompt import ask_for_star
+
 
 # ANSI color codes
 class Colors:
@@ -235,6 +237,8 @@ class SkillPackSetup:
 
         # Summary
         self.print_summary()
+        if not self.errors:
+            ask_for_star(self.non_interactive)
 
     def check_prerequisites(self) -> bool:
         """Check Python version and required tools."""

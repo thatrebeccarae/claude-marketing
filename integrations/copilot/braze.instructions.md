@@ -68,4 +68,4 @@ Expert-level guidance for Braze — auditing, building, and optimizing Canvases,
 When asked to audit a Braze workspace:
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

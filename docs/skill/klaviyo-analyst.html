@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="klaviyo-analyst — claude-marketing">
 <meta name="twitter:description" content="Klaviyo marketing operations and analyst expertise. Audit flows, segments, campaigns, deliverability, and revenue attribution. Use when the user asks about Klaviyo marketing strategy, email/SMS automa">
-<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/klaviyo-analyst.html">
+<link rel="canonical" href="https://dgtldept.github.io/claude-marketing/skill/klaviyo-analyst.html">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
 <style>
 @font-face {
@@ -392,7 +392,7 @@ a { color: inherit; text-decoration: none; }
     <a href="../#demo">Demo</a>
     <a href="../#install">Install</a>
   </nav>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -402,7 +402,7 @@ a { color: inherit; text-decoration: none; }
   <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
   <a href="../#demo" onclick="closeMobileNav()">Demo</a>
   <a href="../#install" onclick="closeMobileNav()">Install</a>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
 </nav>
 <div class="detail-page" data-pagefind-body>
   <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
@@ -410,8 +410,8 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-category">Email &amp; Lifecycle</div>
   <p class="detail-desc">Klaviyo marketing operations and analyst expertise. Audit flows, segments, campaigns, deliverability, and revenue attribution. Use when the user asks about Klaviyo marketing strategy, email/SMS automation, customer segmentation, flow optimization, or lifecycle marketing. For API integration, SDK, webhook, or developer questions, see the klaviyo-developer skill.</p>
   <div class="detail-install">
-    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/klaviyo-analyst ~/.claude/skills/</code>
-    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/klaviyo-analyst ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+    <code>claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install email-lifecycle@claude-marketing</code>
+    <button class="copy-btn" data-copy="claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install email-lifecycle@claude-marketing" title="Copy install command" onclick="copyInstall(this)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
@@ -420,17 +420,15 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-sources">
 <h2>Source Files</h2>
 <div class="detail-source-links">
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/klaviyo-analyst/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/klaviyo-analyst/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/klaviyo-analyst/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/klaviyo-analyst/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/klaviyo-analyst/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/klaviyo-analyst/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
 </div>
 </div>
   <div class="detail-body"><p>Expert-level guidance for Klaviyo email and SMS marketing from the <strong>marketing operations and analyst perspective</strong> — auditing, building, and optimizing flows, segments, campaigns, and integrations.</p>
 <blockquote>For API integration, SDK usage, event tracking implementation, webhooks, and developer patterns, see the <strong>klaviyo-developer</strong> skill.</blockquote>
-<h2>Install</h2>
-<h3>Step 1 — Install the skill</h3>
-<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/klaviyo-analyst ~/.claude/skills/</code></pre>
-<h3>Step 2 — Connect the Klaviyo MCP (recommended)</h3>
+<h2>Setup</h2>
+<h3>Connect the Klaviyo MCP (recommended)</h3>
 <p>This skill is designed around Klaviyo's <strong>official MCP server</strong>. Connect Claude to your Klaviyo account through OAuth — no local API key, no Python install. The setup path depends on which Claude surface you're using.</p>
 <p>#### For Claude Chat or Claude Cowork — use the Connector Directory</p>
 <p>Klaviyo is listed in Claude's Connector Directory (announced as part of the expanded Klaviyo + Anthropic integration on 2026-05-07). Setup takes about two minutes:</p>
@@ -446,7 +444,7 @@ a { color: inherit; text-decoration: none; }
 <pre><code>claude mcp add klaviyo -e PRIVATE_API_KEY=pk_... -e READ_ONLY=true -- uvx klaviyo-mcp-server@latest</code></pre>
 <p><strong>Klaviyo-side requirement:</strong> Owner, Admin, or Manager role to authorize the connection.</p>
 <p>The MCP exposes 40+ tools across Accounts, Campaigns, Catalogs, Events, Flows, Groups, Profiles, Reporting, Templates, and Translations. See [REFERENCE.md](REFERENCE.md#mcp-server-reference) for the full tool inventory.</p>
-<h3>Step 3 — Fallback: local CLI scripts (optional)</h3>
+<h3>Fallback: local CLI scripts (optional)</h3>
 <p>If you need scripted CLI access for CI, cron, or headless reporting — install the Python requirements and provide a `KLAVIYO_API_KEY`. See the [Scripts (Fallback)](#scripts-fallback-local-cli) section below.</p>
 <h2>Core Capabilities</h2>
 <h3>Flow Auditing &amp; Optimization</h3>

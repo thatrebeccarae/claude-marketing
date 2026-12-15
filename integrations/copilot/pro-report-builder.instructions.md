@@ -98,4 +98,4 @@ The included design system provides a professional default. All color tokens, ty
 ```
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

@@ -22,8 +22,8 @@ CATALOG_PATH = DOCS_DIR / "catalog.json"
 OUTPUT_DIR = DOCS_DIR / "skill"
 
 GA4_ID = os.environ.get("GA4_ID", "")
-BASE_URL = "https://thatrebeccarae.github.io/claude-marketing"
-REPO_URL = "https://github.com/thatrebeccarae/claude-marketing"
+BASE_URL = "https://dgtldept.github.io/claude-marketing"
+REPO_URL = "https://github.com/dgtldept/claude-marketing"
 
 
 def extract_skill_body(slug: str) -> str:
@@ -37,8 +37,14 @@ def extract_skill_body(slug: str) -> str:
     body = re.sub(r"^---\n.*?\n---\n*", "", content, flags=re.DOTALL)
     # Skip H1 title
     body = re.sub(r"^#[^#].*\n*", "", body)
-    # Skip install section
-    body = re.sub(r"^## Install\n```.*?```\n*", "", body, flags=re.DOTALL)
+    # Drop the generated install block (the page has its own install box).
+    # Keep any hand-written setup steps that follow it, under a Setup heading.
+    body = re.sub(
+        r"^## Install\n+<!-- landing:start.*?<!-- landing:end -->\n*(?=(## |\Z))",
+        "", body, flags=re.DOTALL | re.MULTILINE)
+    body = re.sub(
+        r"^## Install\n+<!-- landing:start.*?<!-- landing:end -->\n*",
+        "## Setup\n\n", body, flags=re.DOTALL | re.MULTILINE)
     return body.strip()
 
 
@@ -187,7 +193,7 @@ def generate_page(skill: dict) -> str:
     category = skill.get("category_label", skill.get("category", ""))
     tested = skill.get("tested", "")
     tested_with = skill.get("tested_with", "")
-    install = skill.get("install_command", f"git clone {REPO_URL}.git && cp -r claude-marketing/skills/{slug} ~/.claude/skills/")
+    install = skill["install_command"]  # set by collect-metadata.py; no fallback, so a stale catalog fails loudly
     capabilities = skill.get("capabilities", [])
 
     # Get the full skill body
@@ -710,7 +716,7 @@ def write_llms_txt(catalog: dict) -> None:
         "format, covering paid media, SEO and AI search, email and lifecycle, analytics, CRO, content, strategy, "
         "reporting, vendor contracts, and repo tooling.",
         "",
-        "Install in Claude Code: `/plugin marketplace add thatrebeccarae/claude-marketing`, then "
+        "Install in Claude Code: `/plugin marketplace add dgtldept/claude-marketing`, then "
         "`/plugin install marketing-all@claude-marketing`. Manual install: clone the repo and copy "
         "`skills/<skill>` into `~/.claude/skills/`.",
         "",

@@ -61,4 +61,4 @@ For the full MCP tool inventory, OAuth setup, and read-only mode flag, see [REFE
 - Handling large catalogs with bulk operations
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

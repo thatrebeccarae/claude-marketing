@@ -79,4 +79,4 @@ Review the FULL commit message â€” both subject (title) and body (description) â
 git log origin/main..HEAD --format="===%h %s===%n%b"
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

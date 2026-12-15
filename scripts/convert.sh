@@ -94,9 +94,9 @@ char_count_check() {
 }
 
 # get_skill_slugs
-# Lists all skill directory names sorted alphabetically. Excludes shared/.
+# Lists all skill directory names sorted alphabetically.
 get_skill_slugs() {
-  ls -1 "$SKILLS_DIR" | LC_ALL=C sort | grep -v '^shared$'
+  ls -1 "$SKILLS_DIR" | LC_ALL=C sort
 }
 
 # truncate_description <text> <max_chars>
@@ -351,7 +351,7 @@ for i, ch in enumerate(content):
 out = content[:last_break] if last_break > 0 else content[:3500]
 sys.stdout.write(out)
 " "$tmpfile" > "$outfile"
-      printf '\n(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)\n' >> "$outfile"
+      printf '\n(Truncated. See full skill at github.com/dgtldept/claude-marketing)\n' >> "$outfile"
     else
       cp "$tmpfile" "$outfile"
     fi

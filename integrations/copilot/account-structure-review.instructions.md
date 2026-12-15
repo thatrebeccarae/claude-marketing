@@ -55,4 +55,4 @@ Expert-level guidance for evaluating paid media account structure against goals,
 ### Meta: Ad Set-Level Conversion Volume Thresholds
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

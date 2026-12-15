@@ -75,4 +75,4 @@ Hook (0-3s) → Value/Story (3-15s) → CTA (last 3s)
 - Minimum source: 1,000 users
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

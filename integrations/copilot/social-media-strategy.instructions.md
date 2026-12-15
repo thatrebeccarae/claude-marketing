@@ -73,4 +73,4 @@ Blog post (Mon) → LinkedIn carousel (Tue) → Twitter thread (Wed) → IG Reel
 ## Engagement Tactics
 
 
-(Truncated. See full skill at github.com/thatrebeccarae/claude-marketing)
+(Truncated. See full skill at github.com/dgtldept/claude-marketing)

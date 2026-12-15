@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="retention-churn-prevention — claude-marketing">
 <meta name="twitter:description" content="Customer retention analysis, churn prediction, cohort analysis, win-back campaigns, and loyalty program design. Use when the user asks about churn, retention, customer lifetime value, cohort analysis,">
-<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/retention-churn-prevention.html">
+<link rel="canonical" href="https://dgtldept.github.io/claude-marketing/skill/retention-churn-prevention.html">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
 <style>
 @font-face {
@@ -392,7 +392,7 @@ a { color: inherit; text-decoration: none; }
     <a href="../#demo">Demo</a>
     <a href="../#install">Install</a>
   </nav>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -402,7 +402,7 @@ a { color: inherit; text-decoration: none; }
   <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
   <a href="../#demo" onclick="closeMobileNav()">Demo</a>
   <a href="../#install" onclick="closeMobileNav()">Install</a>
-  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+  <a href="https://github.com/dgtldept/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
 </nav>
 <div class="detail-page" data-pagefind-body>
   <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
@@ -410,8 +410,8 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-category">Growth &amp; Conversion</div>
   <p class="detail-desc">Customer retention analysis, churn prediction, cohort analysis, win-back campaigns, and loyalty program design. Use when the user asks about churn, retention, customer lifetime value, cohort analysis, or win-back strategies.</p>
   <div class="detail-install">
-    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/retention-churn-prevention ~/.claude/skills/</code>
-    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/retention-churn-prevention ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+    <code>claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install growth-conversion@claude-marketing</code>
+    <button class="copy-btn" data-copy="claude plugin marketplace add dgtldept/claude-marketing &amp;&amp; claude plugin install growth-conversion@claude-marketing" title="Copy install command" onclick="copyInstall(this)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     </button>
   </div>
@@ -420,14 +420,12 @@ a { color: inherit; text-decoration: none; }
   <div class="detail-sources">
 <h2>Source Files</h2>
 <div class="detail-source-links">
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/retention-churn-prevention/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/retention-churn-prevention/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
-<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/retention-churn-prevention/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/retention-churn-prevention/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/retention-churn-prevention/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/retention-churn-prevention/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
 </div>
 </div>
   <div class="detail-body"><p>Analyze churn, predict at-risk customers, and design retention strategies.</p>
-<h2>Install</h2>
-<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/retention-churn-prevention ~/.claude/skills/</code></pre>
 <h2>Churn Analysis Framework</h2>
 <h3>Churn Types</h3>
 <table><thead><tr><th>Type</th><th>Definition</th><th>Signal</th></tr></thead><tbody><tr><td><strong>Voluntary</strong></td><td>Customer actively cancels</td><td>Cancellation request, downgrade</td></tr><tr><td><strong>Involuntary</strong></td><td>Payment failure, card expiry</td><td>Failed charge, dunning</td></tr><tr><td><strong>Silent</strong></td><td>Stops using but does not cancel</td><td>Usage decline, no logins</td></tr></tbody></table>
